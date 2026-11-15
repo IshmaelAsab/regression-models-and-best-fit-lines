@@ -1,0 +1,14 @@
+/// Deciles 1-10 for lift and calibration charts (CP6); 1 = highest expected value.
+table Decile
+	lineageTag: 3469ab3e-9a11-4c04-960f-dfd17dc62f16
+
+	column Decile
+		formatString: 0
+		lineageTag: 4f8aaa72-b89a-43c5-be79-3804dc23fef0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Decile = calculated
+		mode: import
+		source = GENERATESERIES ( 1, 10, 1 )
+

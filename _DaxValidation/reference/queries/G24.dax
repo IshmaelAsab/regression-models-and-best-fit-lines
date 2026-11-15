@@ -1,0 +1,11 @@
+// G24: By decile and product group
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Products'[GroupName],
+    'Decile'[Decile],
+    "Decile Months", [Decile Months],
+    "Decile Actual Units", [Decile Actual Units],
+    "Decile Expected Units", [Decile Expected Units],
+    "Lift Top vs Bottom Decile", [Lift Top vs Bottom Decile]
+)
+ORDER BY 'Products'[GroupName], 'Decile'[Decile]

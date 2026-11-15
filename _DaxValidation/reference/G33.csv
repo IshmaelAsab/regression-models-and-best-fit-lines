@@ -1,0 +1,31 @@
+"Model Coefficients[Model]","Model Coefficients[Term]","[Coefficient]"
+"BOOK $20 price models","Linear: units per $1",-5.678888288
+"BOOK $20 price models","Log-log + trend, month, discount",-0.7899681787
+"BOOK $20 price models","Log-log elasticity",-0.8323806615
+"First-year stop logistic (odds ratio)","Channel: Dealer",0.4682092508
+"First-year stop logistic (odds ratio)","Channel: Mail",0.9124322739
+"First-year stop logistic (odds ratio)","Channel: Store",0.3360587819
+"First-year stop logistic (odds ratio)","Fee (per +$10)",1.197698115
+"First-year stop logistic (odds ratio)","Market: Metropolis",0.7257439233
+"First-year stop logistic (odds ratio)","Market: Smallville",0.232440297
+"First-year stop logistic (odds ratio)","RatePlan: Middle",0.8197294162
+"First-year stop logistic (odds ratio)","RatePlan: Top",0.5086256511
+"Penetration Poisson scoring (all-zip)","AvgHHSize",0.4997459658
+"Penetration Poisson scoring (all-zip)","const",-9.756411963
+"Penetration Poisson scoring (all-zip)","MedianAge",0.05852971305
+"Penetration Poisson scoring (all-zip)","MedianHHInc",0.02103966093
+"Penetration Poisson scoring (all-zip)","MedianHValue",0.1142391204
+"Penetration Poisson scoring (all-zip)","PCI",0.06920303372
+"Penetration Poisson scoring (all-zip)","pctBachelorsormore",5.5206129839999996
+"Penetration Poisson scoring (all-zip)","pctHHsWithKids",-1.928262919
+"Penetration Poisson scoring (all-zip)","pctHighSchoolOrMore",-2.276147899
+"Penetration Poisson scoring (all-zip)","pctNumHHPubAssist",1.290664557
+"Penetration Poisson scoring (all-zip)","pctOwnerOcc",-0.7722231617
+"Penetration Poisson scoring (all-zip)","pctPoor",0.3109504319
+"Penetration Poisson scoring (all-zip)","pctUnemployedCLF",2.37755396
+"Penetration Poisson scoring (all-zip)","pctWorkAtHome",-6.408292014
+"Penetration standardised (income + education)","MedianHHInc",0.2582266604
+"Penetration standardised (income + education)","pctBachelorsormore",0.3346140764
+"Penetration standardised (three predictors)","MedianHHInc",0.2902133117
+"Penetration standardised (three predictors)","pctBachelorsormore",0.3563314593
+"Penetration standardised (three predictors)","pctNumHHPubAssist",0.1024892314

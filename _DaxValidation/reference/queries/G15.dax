@@ -1,0 +1,28 @@
+// G15: By zip within Minnesota
+EVALUATE
+SUMMARIZECOLUMNS (
+    'ZipCensus'[zcta5],
+    TREATAS ( { "MN" }, 'ZipCensus'[Stab] ),
+    "Census X Value", [Census X Value],
+    "Census Y Value", [Census Y Value],
+    "Fitted Y", [Fitted Y],
+    "Residual Y", [Residual Y],
+    "Fit n", [Fit n],
+    "Fit Slope", [Fit Slope],
+    "Fit Intercept", [Fit Intercept],
+    "Fit R²", [Fit R²],
+    "Fit Slope SE", [Fit Slope SE],
+    "Fit r", [Fit r],
+    "Fit Slope t", [Fit Slope t],
+    "Title Relationship", [Title Relationship],
+    "Headline Relationship", [Headline Relationship],
+    "Orders", [Orders],
+    "Households", [Households],
+    "Penetration", [Penetration],
+    "Expected Orders", [Expected Orders],
+    "Model Orders", [Model Orders],
+    "Orders Residual", [Orders Residual],
+    "Potential Orders", [Potential Orders],
+    "Colour Orders Residual", [Colour Orders Residual]
+)
+ORDER BY 'ZipCensus'[zcta5]

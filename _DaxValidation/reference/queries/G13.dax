@@ -1,0 +1,18 @@
+// G13: By fee change, Gotham, 2005 starts
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Fee Change'[Fee Change],
+    TREATAS ( { "Gotham" }, 'Subscribers'[Market] ),
+    TREATAS ( { 2005 }, 'Calendar'[Year] ),
+    "Fee Change Value", [Fee Change Value],
+    "Scenario Avg Fee", [Scenario Avg Fee],
+    "Scenario Stop Rate", [Scenario Stop Rate],
+    "Scenario Extra Stops", [Scenario Extra Stops],
+    "Scenario Revenue at Risk", [Scenario Revenue at Risk],
+    "Scenario Net Fee Revenue Change", [Scenario Net Fee Revenue Change],
+    "Observed Fee Min", [Observed Fee Min],
+    "Observed Fee Max", [Observed Fee Max],
+    "Scenario In Range", [Scenario In Range],
+    "Headline Scenario", [Headline Scenario]
+)
+ORDER BY 'Fee Change'[Fee Change]

@@ -1,0 +1,26 @@
+// G11: By monthly fee within Smallville
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Fee Groups'[Monthly Fee],
+    TREATAS ( { "Smallville" }, 'Subscribers'[Market] ),
+    "Cohort Subscribers", [Cohort Subscribers],
+    "First-Year Stops", [First-Year Stops],
+    "First-Year Stop Rate", [First-Year Stop Rate],
+    "Stop Rate Wilson Low", [Stop Rate Wilson Low],
+    "Stop Rate Wilson High", [Stop Rate Wilson High],
+    "Fee Groups with Subscribers", [Fee Groups with Subscribers],
+    "OLS Fee Slope", [OLS Fee Slope],
+    "OLS Fee Intercept", [OLS Fee Intercept],
+    "OLS Fee R²", [OLS Fee R²],
+    "WLS Fee Slope", [WLS Fee Slope],
+    "WLS Fee Intercept", [WLS Fee Intercept],
+    "WLS Fee R²", [WLS Fee R²],
+    "Stop Rate per $10 Fee", [Stop Rate per $10 Fee],
+    "Expected Stop Rate (WLS)", [Expected Stop Rate (WLS)],
+    "Expected Stop Rate (OLS)", [Expected Stop Rate (OLS)],
+    "Fee Residual", [Fee Residual],
+    "Avg Cohort Fee", [Avg Cohort Fee],
+    "Small Fee Group Flag", [Small Fee Group Flag],
+    "Headline Fee", [Headline Fee]
+)
+ORDER BY 'Fee Groups'[Monthly Fee]

@@ -1,0 +1,10 @@
+// G32: Hypothesis register by ID
+EVALUATE
+SUMMARIZECOLUMNS (
+    'BF Test Results'[ID],
+    "Hypotheses Supported", [Hypotheses Supported],
+    "Hypotheses Tested", [Hypotheses Tested],
+    "Colour Verdict", [Colour Verdict],
+    "Headline Hypotheses", [Headline Hypotheses]
+)
+ORDER BY 'BF Test Results'[ID]

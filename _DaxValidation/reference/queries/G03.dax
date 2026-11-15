@@ -1,0 +1,18 @@
+// G03: By year-month, 2004-2005
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Calendar'[Year],
+    'Calendar'[Month],
+    TREATAS ( { 2004, 2005 }, 'Calendar'[Year] ),
+    "Subscriber Starts", [Subscriber Starts],
+    "Subscriber Stops", [Subscriber Stops],
+    "Starts 7D MA", [Starts 7D MA],
+    "Starts 28D MA", [Starts 28D MA],
+    "Start Days", [Start Days],
+    "Avg Starts per Day", [Avg Starts per Day],
+    "DOW Index", [DOW Index],
+    "Starts vs 7D MA %", [Starts vs 7D MA %],
+    "Cohort Subscribers", [Cohort Subscribers],
+    "First-Year Stop Rate", [First-Year Stop Rate]
+)
+ORDER BY 'Calendar'[Year], 'Calendar'[Month]

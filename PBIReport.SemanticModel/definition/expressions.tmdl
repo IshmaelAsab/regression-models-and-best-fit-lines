@@ -1,0 +1,4 @@
+/// Folder holding the checksummed CSV exports written by _PythonNotebook/09_powerbi_exports.ipynb.
+expression PythonOutputsFolder = "C:\Users\hp\Projects\regression-models-and-best-fit-lines\_PythonNotebook\outputs\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1ea1cbe7-d53e-4edd-8960-77ab1c524dab
+

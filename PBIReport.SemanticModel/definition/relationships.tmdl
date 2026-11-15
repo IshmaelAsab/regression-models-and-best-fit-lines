@@ -1,0 +1,49 @@
+relationship Orders_CampaignId_Campaigns_CampaignId
+	fromColumn: Orders.CampaignId
+	toColumn: Campaigns.CampaignId
+
+relationship OrderLines_OrderId_Orders_OrderId
+	fromColumn: OrderLines.OrderId
+	toColumn: Orders.OrderId
+
+relationship OrderLines_ProductId_Products_ProductId
+	fromColumn: OrderLines.ProductId
+	toColumn: Products.ProductId
+
+relationship Orders_OrderDate_Calendar_Date
+	fromColumn: Orders.OrderDate
+	toColumn: Calendar.Date
+
+relationship Subscribers_StartDate_Calendar_Date
+	fromColumn: Subscribers.StartDate
+	toColumn: Calendar.Date
+
+relationship Subscribers_StopDate_Calendar_Date
+	isActive: false
+	fromColumn: Subscribers.StopDate
+	toColumn: Calendar.Date
+
+relationship Orders_CustomerId_Customers_CustomerId
+	fromColumn: Orders.CustomerId
+	toColumn: Customers.CustomerId
+
+relationship Orders_ZipCode_ZipCensus_zcta5
+	fromColumn: Orders.ZipCode
+	toColumn: ZipCensus.zcta5
+
+relationship Subscribers_MonthlyFee_FeeGroups_MonthlyFee
+	fromColumn: Subscribers.MonthlyFee
+	toColumn: 'Fee Groups'.'Monthly Fee'
+
+relationship ZipAnalytics_zcta5_ZipCensus_zcta5
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Zip Analytics'.zcta5
+	toColumn: ZipCensus.zcta5
+
+relationship FeeAnalytics_MonthlyFee_FeeGroups_MonthlyFee
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Fee Analytics'.'Monthly Fee'
+	toColumn: 'Fee Groups'.'Monthly Fee'
+

@@ -1,0 +1,16 @@
+/// One row per distinct initial monthly fee; dimension for the fee-retention regressions (CP7-CP10).
+table 'Fee Groups'
+	lineageTag: 48b90bbf-fc20-4ca5-a4da-8c13706d83a4
+
+	/// Initial monthly fee ($).
+	column 'Monthly Fee'
+		formatString: \$#,0.00
+		lineageTag: e3b26716-d5fe-4fd1-8d0d-3b8d735b5633
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Monthly Fee]
+
+	partition 'Fee Groups' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( DISTINCT ( Subscribers[MonthlyFee] ), "Monthly Fee", Subscribers[MonthlyFee] )
+

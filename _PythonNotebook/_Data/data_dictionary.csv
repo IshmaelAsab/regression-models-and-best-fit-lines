@@ -1,0 +1,19 @@
+layer,column,definition,rows
+daily_starts,date,Calendar day (first to last subscriber start),17893
+daily_starts,starts,Subscribers whose StartDate is the day (CP1),17893
+daily_starts,ma7 / ma14 / ma28,Trailing moving averages of starts (as the DAX measures),17893
+daily_starts,is_holiday,1 when the Calendar lists a national holiday,17893
+zip_model,zcta5 ... MedianHValue,24 census columns kept in the semantic model,32989
+zip_model,orders_all_time,Orders placed from the zip (all dates) = ZipCensus[Orders (All Time)],32989
+zip_model,penetration,orders_all_time / households (CP11),32989
+zip_model,in_chapter_universe,"households >= 1,000 and >= 1 order (CP11 rule)",32989
+zip_model,in_all_zip_universe,"households >= 1,000 incl. zero-order zips (Q8 sensitivity)",32989
+price_frequency,order_lines,"Order lines by product group and full price, full price > 0 (CP4)",397
+product_monthly,avg_price,"AVERAGE(UnitPrice) for the month, 4 dp half away from zero (as DAX)",561
+product_monthly,units,SUM(NumUnits) for the month,561
+product_monthly,discount_mean,Mean campaign discount (%) over the month's order lines,561
+book20_monthly,*,"As product_monthly for BOOK at full price $20 (CP5), t = month index",76
+fee_groups,stop_rate,"First-year stops / subscribers, 2004-05 starts; stop = tenure < 365 and stop type recorded (Q4)",33
+fee_groups,stop_rate_cp9,"CP9 variant (tenure < 364, no stop-type test) kept for replication only",33
+subscriber_cells,*,"Counts by fee, market, channel, rate plan, start year/month (2004-05 starts)",4450
+survival_counts,*,"Subscribers by fee band, tenure (days) and event (1 = stopped), 2004-05 starts",9065

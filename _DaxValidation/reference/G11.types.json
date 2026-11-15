@@ -1,0 +1,22 @@
+{
+    "[Stop Rate Wilson High]":  "Double",
+    "Fee Groups[Monthly Fee]":  "Double",
+    "[First-Year Stops]":  "Int64",
+    "[Headline Fee]":  "String",
+    "[WLS Fee R²]":  "Double",
+    "[WLS Fee Intercept]":  "Double",
+    "[Avg Cohort Fee]":  "Double",
+    "[WLS Fee Slope]":  "Double",
+    "[Stop Rate per $10 Fee]":  "Double",
+    "[OLS Fee Intercept]":  "Double",
+    "[Cohort Subscribers]":  "Int64",
+    "[OLS Fee Slope]":  "Double",
+    "[Expected Stop Rate (OLS)]":  "Double",
+    "[Small Fee Group Flag]":  "Int64",
+    "[OLS Fee R²]":  "Double",
+    "[Fee Residual]":  "Double",
+    "[First-Year Stop Rate]":  "Double",
+    "[Expected Stop Rate (WLS)]":  "Double",
+    "[Stop Rate Wilson Low]":  "Double",
+    "[Fee Groups with Subscribers]":  "Int64"
+}

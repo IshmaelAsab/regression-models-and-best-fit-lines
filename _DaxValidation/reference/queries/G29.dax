@@ -1,0 +1,12 @@
+// G29: By fee band (Fee Analytics filters Fee Groups and Subscribers)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Fee Analytics'[Fee Band],
+    "Cohort Subscribers", [Cohort Subscribers],
+    "First-Year Stop Rate", [First-Year Stop Rate],
+    "EB Stop Rate", [EB Stop Rate],
+    "WLS Fee Slope", [WLS Fee Slope],
+    "WLS Fee R²", [WLS Fee R²],
+    "Fee Groups with Subscribers", [Fee Groups with Subscribers]
+)
+ORDER BY 'Fee Analytics'[Fee Band]

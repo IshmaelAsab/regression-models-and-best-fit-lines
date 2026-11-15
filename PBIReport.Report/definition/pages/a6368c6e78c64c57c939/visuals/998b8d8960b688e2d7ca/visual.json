@@ -1,0 +1,250 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "998b8d8960b688e2d7ca",
+  "position": {
+    "x": 324,
+    "y": 274,
+    "z": 10000,
+    "height": 414,
+    "width": 636,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ZipCensus"
+                    }
+                  },
+                  "Property": "zcta5"
+                }
+              },
+              "queryRef": "ZipCensus.zcta5",
+              "nativeQueryRef": "zcta5",
+              "displayName": "Zip"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ZipCensus"
+                    }
+                  },
+                  "Property": "ZIPName"
+                }
+              },
+              "queryRef": "ZipCensus.ZIPName",
+              "nativeQueryRef": "ZIPName",
+              "displayName": "Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ZipCensus"
+                    }
+                  },
+                  "Property": "Stab"
+                }
+              },
+              "queryRef": "ZipCensus.Stab",
+              "nativeQueryRef": "Stab",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zip Analytics"
+                    }
+                  },
+                  "Property": "Tier"
+                }
+              },
+              "queryRef": "Zip Analytics.Tier",
+              "nativeQueryRef": "Tier",
+              "displayName": "Tier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Zip Expected Orders (Model)"
+                }
+              },
+              "queryRef": "_Measures.Zip Expected Orders (Model)",
+              "nativeQueryRef": "Zip Expected Orders (Model)",
+              "displayName": "Expected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Zip Actual Orders (Scored)"
+                }
+              },
+              "queryRef": "_Measures.Zip Actual Orders (Scored)",
+              "nativeQueryRef": "Zip Actual Orders (Scored)",
+              "displayName": "Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Zip Potential Orders (Model)"
+                }
+              },
+              "queryRef": "_Measures.Zip Potential Orders (Model)",
+              "nativeQueryRef": "Zip Potential Orders (Model)",
+              "displayName": "Potential"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Zip Actual vs Expected"
+                }
+              },
+              "queryRef": "_Measures.Zip Actual vs Expected",
+              "nativeQueryRef": "Zip Actual vs Expected",
+              "displayName": "Actual vs expected"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Zip Potential Orders (Model)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Target list: zips ranked by potential orders (right-click a zip to drill through)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#25282B'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

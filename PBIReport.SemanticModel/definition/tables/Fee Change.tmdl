@@ -1,0 +1,14 @@
+/// What-if parameter: change in monthly fee ($) applied in the fee scenario planner.
+table 'Fee Change'
+	lineageTag: c7e0d19c-c267-48b0-9d54-2cc067b8f367
+
+	column 'Fee Change'
+		formatString: +\$#,0;-\$#,0;\$0
+		lineageTag: e3b94084-0787-4fdf-9aa9-5abc9e1929c3
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Fee Change' = calculated
+		mode: import
+		source = GENERATESERIES ( -20, 20, 1 )
+

@@ -1,0 +1,21 @@
+{
+    "[Price Elasticity]":  "Double",
+    "[Price R²]":  "Double",
+    "[Headline Price]":  "String",
+    "[Price MAE]":  "Double",
+    "[Expected Units]":  "Double",
+    "[Units Sold]":  "Int64",
+    "[Price RMSE]":  "Double",
+    "[Price Months]":  "Int64",
+    "[Book $20 Price R²]":  "Double",
+    "Products[FullPrice]":  "Decimal",
+    "[Units Residual]":  "Double",
+    "[Price Slope SE]":  "Double",
+    "[Order Lines]":  "Int64",
+    "[Avg Unit Price]":  "Decimal",
+    "[Price MAPE]":  "Double",
+    "[Book $20 Price Slope]":  "Double",
+    "[Price Intercept]":  "Double",
+    "[Price Slope]":  "Double",
+    "[Book $20 Elasticity]":  "Double"
+}

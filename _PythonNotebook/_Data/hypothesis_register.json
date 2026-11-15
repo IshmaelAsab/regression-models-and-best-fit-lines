@@ -1,0 +1,92 @@
+{
+ "H1": {
+  "id": "H1",
+  "pillar": "P1 Demand Rhythm",
+  "hypothesis": "Daily starts follow a weekly cycle; a 7-day moving average reveals the hidden trend",
+  "decision_rule": "Supported if day of week explains >= 10% of deviance and peak/trough >= 1.2",
+  "evidence": "{\"dow_deviance_share\": 0.184126, \"peak_trough_ratio\": 1.656308, \"peak_day\": \"Thu\", \"trough_day\": \"Wed\", \"full_model_deviance_explained\": 0.506616, \"nb_alpha\": 0.073044}",
+  "verdict": "Supported",
+  "caveat": "One year of daily data for the test; national holidays only; starts are by start date, not sale date.",
+  "notebook": "03"
+ },
+ "H2": {
+  "id": "H2",
+  "pillar": "P2 Relationship Discipline",
+  "hypothesis": "In Minnesota zips, college education is linearly related to public assistance",
+  "decision_rule": "Supported if |r| >= 0.30 and R\u00b2 >= 0.10; Partly if monotone non-linear with |rho| >= 0.30; else Rejected",
+  "evidence": "{\"pearson_r\": -0.07128, \"r2\": 0.005081, \"spearman_rho\": -0.018117, \"slope\": -0.019535, \"slope_ci_low\": -0.037652, \"slope_ci_high\": -0.001418, \"spline_r2\": 0.010341, \"states_r2_ge_0_10\": 8, \"states\": 50}",
+  "verdict": "Rejected",
+  "caveat": "Census ratios are survey estimates; small zips are noisy; associations, not causes.",
+  "notebook": "04"
+ },
+ "H3": {
+  "id": "H3",
+  "pillar": "P3 Market Penetration",
+  "hypothesis": "Zip penetration rises with median household income and college education",
+  "decision_rule": "Supported if both standardised beta > 0 (95% CI excludes 0), R\u00b2 >= 0.20 and CV R\u00b2 within 0.05 of in-sample",
+  "evidence": "{\"beta_income\": 0.258227, \"beta_education\": 0.334614, \"r2\": 0.30413, \"cv_r2\": 0.30231}",
+  "verdict": "Supported",
+  "caveat": "Conditional on >= 1 order (CP11 universe); association, not causation.",
+  "notebook": "05"
+ },
+ "H4": {
+  "id": "H4",
+  "pillar": "P3 Market Penetration",
+  "hypothesis": "Income and education overlap, so the second predictor adds little",
+  "decision_rule": "Supported if VIF >= 2 and delta R\u00b2 from the second predictor < 0.05",
+  "evidence": "{\"vif\": 2.115289, \"delta_r2\": 0.031523, \"corr_income_education\": 0.726121}",
+  "verdict": "Supported",
+  "caveat": "VIF of 2.1 is moderate; both coefficients stay precisely estimated.",
+  "notebook": "05"
+ },
+ "H9": {
+  "id": "H9",
+  "pillar": "P3 Market Penetration",
+  "hypothesis": "Under-penetrated zips cluster geographically (addressable target markets)",
+  "decision_rule": "Supported if Moran's I > 0 with p < 0.01 and top-decile potential zips hold >= 20% of potential orders",
+  "evidence": "{\"morans_i\": 0.410183, \"p_value\": 0.001, \"top_decile_share_of_potential\": 0.693492, \"total_potential_orders\": 64066.516465}",
+  "verdict": "Supported",
+  "caveat": "Potential is relative to similar zips, not a market-size estimate; Poisson scoring model is over-dispersed.",
+  "notebook": "05"
+ },
+ "H5": {
+  "id": "H5",
+  "pillar": "P4 Price & Volume",
+  "hypothesis": "For $20 books, lower realised monthly price coincides with higher units sold",
+  "decision_rule": "Supported if slope < 0 with 95% CI excluding 0 (HAC); Partly if negative but CI includes 0; else Rejected",
+  "evidence": "{\"slope_units_per_dollar\": -5.678888, \"slope_ci_low\": -12.494471, \"slope_ci_high\": 1.136694, \"elasticity\": -0.832381, \"elasticity_ci_high\": -0.041411, \"elasticity_controlled\": -0.789968, \"elasticity_controlled_ci_high\": 0.251158, \"r2\": 0.109933}",
+  "verdict": "Partly supported",
+  "caveat": "76 months; price varies partly through promotions and product mix; association, not a demand curve.",
+  "notebook": "06"
+ },
+ "H7": {
+  "id": "H7",
+  "pillar": "P5 Fee & Retention",
+  "hypothesis": "Higher initial fee goes with higher first-year stops; weighting changes the conclusion",
+  "decision_rule": "Supported if WLS slope > 0 (95% CI excludes 0) and |R\u00b2(WLS) - R\u00b2(OLS)| >= 0.10",
+  "evidence": "{\"wls_slope\": 0.002737, \"wls_ci_low\": 0.001305, \"wls_ci_high\": 0.004169, \"bootstrap_ci_low\": 0.002703, \"wls_r2\": 0.329006, \"ols_r2\": 0.000829, \"points_per_10_dollars\": 2.737006}",
+  "verdict": "Supported",
+  "caveat": "Groups differ in plan, market and channel mix; the straight line averages a non-linear pattern.",
+  "notebook": "07"
+ },
+ "H8": {
+  "id": "H8",
+  "pillar": "P5 Fee & Retention",
+  "hypothesis": "The fee effect survives controls for market, channel and rate plan",
+  "decision_rule": "Supported if the fee coefficient keeps its sign (CI excludes 0) and holdout AUC >= 0.60",
+  "evidence": "{\"fee_odds_ratio_per_10\": 1.197698, \"or_ci_low\": 1.19256, \"or_ci_high\": 1.202858, \"holdout_auc\": 0.606361, \"holdout_auc_fee_only\": 0.59567, \"holdout_calibration\": 0.98525}",
+  "verdict": "Supported",
+  "caveat": "Test set = 2005 starts (2006 starts lack a full year; deviation from Q9). AUC only just clears the 0.60 rule.",
+  "notebook": "07"
+ },
+ "H6": {
+  "id": "H6",
+  "pillar": "P6 Model Quality",
+  "hypothesis": "Even with a low R\u00b2, the price model ranks months usefully",
+  "decision_rule": "Supported if out-of-time top-decile actual >= 1.5x bottom-decile actual and Spearman >= 0.30",
+  "evidence": "{\"holdout_months\": 40, \"holdout_spearman\": 0.605045, \"holdout_lift\": 10.916667, \"in_sample_lift\": 11.4625, \"in_sample_r2\": 0.109933, \"rmse\": 60.403588, \"rmse_naive_mean\": 64.221406}",
+  "verdict": "Supported",
+  "caveat": "40 holdout months (4 per decile); later months have lower prices and volumes, so ranking partly reflects the time trend.",
+  "notebook": "08"
+ }
+}

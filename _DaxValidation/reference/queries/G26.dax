@@ -1,0 +1,13 @@
+// G26: By campaign channel, 2014
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Campaigns'[Channel],
+    TREATAS ( { 2014 }, 'Calendar'[Year] ),
+    "Orders", [Orders],
+    "Revenue", [Revenue],
+    "Units Sold", [Units Sold],
+    "Order Lines", [Order Lines],
+    "Avg Unit Price", [Avg Unit Price],
+    "Orders in Census Zips", [Orders in Census Zips]
+)
+ORDER BY 'Campaigns'[Channel]

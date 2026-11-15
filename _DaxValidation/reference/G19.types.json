@@ -1,0 +1,20 @@
+{
+    "[Pen Fit Intercept]":  "Double",
+    "[Pen Model Zips]":  "Int64",
+    "[Pen R² Public Assistance]":  "Double",
+    "[Model Orders]":  "Int64",
+    "[Expected Orders]":  "Double",
+    "[Colour Orders Residual]":  "String",
+    "[Pen Fit R²]":  "Double",
+    "[Orders Residual]":  "Double",
+    "[Penetration]":  "Double",
+    "[Pen R² Education]":  "Double",
+    "Census X[X Code]":  "String",
+    "[Orders per 1,000 HH]":  "Double",
+    "[Potential Orders]":  "Double",
+    "[Pen Fit Slope]":  "Double",
+    "ZipCensus[Stab]":  "String",
+    "[Orders in Census Zips]":  "Int64",
+    "[Headline Penetration]":  "String",
+    "[Pen R² Income]":  "Double"
+}

@@ -1,0 +1,11 @@
+// G31: Notebook results by result set, item and series
+EVALUATE
+SUMMARIZECOLUMNS (
+    'BF Results'[Result Set],
+    'BF Results'[Item],
+    'BF Results'[Series],
+    TREATAS ( { "demand_dow_index_2004", "penetration_standardised_betas", "price_elasticity_by_group", "fee_odds_ratios", "fee_scenario", "quality_lift_out_of_time", "relationship_mn_lowess" }, 'BF Results'[Result Set] ),
+    "Result Value", [Result Value],
+    "Result X", [Result X]
+)
+ORDER BY 'BF Results'[Result Set], 'BF Results'[Item], 'BF Results'[Series]

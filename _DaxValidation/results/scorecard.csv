@@ -1,0 +1,35 @@
+case,description,powerbi_rows,python_rows,cells,passed,failed,pass_rate
+G01,"Grand total, every measure",1,1,114,114,0,1.0
+G02,By calendar year,102,102,2652,2652,0,1.0
+G03,"By year-month, 2004-2005",24,24,240,240,0,1.0
+G04,"By day, Q1 2004",91,91,637,637,0,1.0
+G05,By day across the end of the data (future-date guards),44,44,264,264,0,1.0
+G06,"By day of week, 2004",7,7,35,35,0,1.0
+G07,"By day of week, all years",8,8,40,40,0,1.0
+G08,By market,3,3,96,96,0,1.0
+G09,By channel and rate plan,12,12,240,240,0,1.0
+G10,By monthly fee,51,51,1020,1020,0,1.0
+G11,By monthly fee within Smallville,51,51,969,969,0,1.0
+G12,By fee change (what-if),41,41,410,410,0,1.0
+G13,"By fee change, Gotham, 2005 starts",41,41,410,410,0,1.0
+G14,By state,52,52,1456,1456,0,1.0
+G15,By zip within Minnesota,885,885,18585,18585,0,1.0
+G16,"Census X by Census Y, Minnesota",169,169,1521,1521,0,1.0
+G17,"Census X by Census Y, all states",169,169,1521,1521,0,1.0
+G18,"Penetration by Census X, all states",13,13,208,208,0,1.0
+G19,"Penetration by Census X and state (NY, CA, TX)",39,39,624,624,0,1.0
+G20,"By year-month, BOOK at $20",1213,1213,24260,24260,0,1.0
+G21,By product group,9,9,180,180,0,1.0
+G22,By full price within BOOK,47,47,846,846,0,1.0
+G23,"By decile, BOOK at $20",10,10,40,40,0,1.0
+G24,By decile and product group,70,70,280,280,0,1.0
+G25,By customer gender,4,4,20,20,0,1.0
+G26,"By campaign channel, 2014",10,10,60,60,0,1.0
+G27,By Python target tier (tier filters ZipCensus and Orders),6,6,84,84,0,1.0
+G28,By state (ZipCensus filters Zip Analytics),51,51,408,408,0,1.0
+G29,By fee band (Fee Analytics filters Fee Groups and Subscribers),5,5,30,30,0,1.0
+G30,By monthly fee: empirical-Bayes rate,33,33,99,99,0,1.0
+G31,"Notebook results by result set, item and series",1196,1196,2392,2392,0,1.0
+G32,Hypothesis register by ID,9,9,36,36,0,1.0
+G33,Model coefficients by model and term,30,30,30,30,0,1.0
+G34,High tier within California (both relationship directions at once),1,1,9,9,0,1.0

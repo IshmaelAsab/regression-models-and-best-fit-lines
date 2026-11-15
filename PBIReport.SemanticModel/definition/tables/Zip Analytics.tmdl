@@ -1,0 +1,87 @@
+/// Python zip scores (notebook 05, Poisson model with household offset): expected orders, potential and target tier per census zip. 1:1 with ZipCensus.
+table 'Zip Analytics'
+	lineageTag: e97de547-3a8c-4bb1-9a43-3d4ab0bfe662
+
+	column zcta5
+		dataType: string
+		isHidden
+		lineageTag: 8eb47152-a2d3-4d8e-99e7-d9f8e5b78ecc
+		sourceColumn: zcta5
+
+	/// Orders per household predicted from the zip's census profile (Poisson model with household offset).
+	column 'Expected Penetration'
+		dataType: double
+		formatString: 0.000%
+		lineageTag: aae2d6f6-ffa5-49ce-bfa3-6fce006b67f8
+		summarizeBy: none
+		sourceColumn: Expected Penetration
+
+	/// All-time orders predicted for the zip (expected penetration x households).
+	column 'Expected Orders'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 40eb61bc-065e-4f20-baf6-bdda4891a35d
+		sourceColumn: Expected Orders
+
+	/// Actual minus expected orders.
+	column 'Residual Orders'
+		dataType: double
+		formatString: +#,0.0;-#,0.0;0
+		lineageTag: 1ccc8fac-fda9-4b43-b0bf-aaa706139df7
+		sourceColumn: Residual Orders
+
+	/// max(0, expected - actual orders): the zip's order gap.
+	column 'Potential Orders'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 05866a59-fbf1-42f1-af0a-234556cb2cc8
+		sourceColumn: Potential Orders
+
+	/// Rank of the zip by potential orders (1 = largest gap).
+	column 'Potential Rank'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f4b94b1-3771-4ad3-ab5d-2a6e28f309bc
+		summarizeBy: none
+		sourceColumn: Potential Rank
+
+	/// Target tier by potential orders: top 10% High, next 20% Medium, other positive Low; zips under 1,000 households are not scored.
+	column Tier
+		dataType: string
+		lineageTag: fbe452f3-89a2-4c8f-92bc-4e149ab84fff
+		sourceColumn: Tier
+		sortByColumn: 'Tier Sort'
+
+	column 'Tier Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 89dc16ae-368d-4c81-9ff6-1a1ff93399fa
+		sourceColumn: Tier Sort
+
+	/// Actual orders as a share of expected orders.
+	column 'Actual vs Expected'
+		dataType: double
+		formatString: 0%
+		lineageTag: a942545a-98fa-42e4-9748-3c6e1102ac78
+		summarizeBy: none
+		sourceColumn: Actual vs Expected
+
+	column Scored
+		dataType: boolean
+		lineageTag: 6a509ad6-7c9e-4e5c-9fab-126bab068311
+		sourceColumn: Scored
+
+	partition 'Zip Analytics' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(PythonOutputsFolder & "zip_analytics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"zcta5", "expected_penetration", "expected_orders", "residual_orders", "potential_orders", "potential_rank", "tier", "tier_sort", "actual_vs_expected"}),
+				    Blanks = Table.TransformColumns(Kept, List.Transform(Table.ColumnNames(Kept), (c) => {c, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"zcta5", type text}, {"expected_penetration", type number}, {"expected_orders", type number}, {"residual_orders", type number}, {"potential_orders", type number}, {"potential_rank", Int64.Type}, {"tier", type text}, {"tier_sort", Int64.Type}, {"actual_vs_expected", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"expected_penetration", "Expected Penetration"}, {"expected_orders", "Expected Orders"}, {"residual_orders", "Residual Orders"}, {"potential_orders", "Potential Orders"}, {"potential_rank", "Potential Rank"}, {"tier", "Tier"}, {"tier_sort", "Tier Sort"}, {"actual_vs_expected", "Actual vs Expected"}}),
+				    Scored = Table.AddColumn(Renamed, "Scored", each [Expected Orders] <> null, type logical)
+				in
+				    Scored
+

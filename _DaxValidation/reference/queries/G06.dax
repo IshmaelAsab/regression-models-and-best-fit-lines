@@ -1,0 +1,12 @@
+// G06: By day of week, 2004
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Calendar'[DOW],
+    TREATAS ( { 2004 }, 'Calendar'[Year] ),
+    "Subscriber Starts", [Subscriber Starts],
+    "Start Days", [Start Days],
+    "Avg Starts per Day", [Avg Starts per Day],
+    "DOW Index", [DOW Index],
+    "Headline Demand", [Headline Demand]
+)
+ORDER BY 'Calendar'[DOW]

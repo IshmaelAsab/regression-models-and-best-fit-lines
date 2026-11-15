@@ -1,0 +1,11 @@
+{
+ "run_utc": "2026-11-15T04:22:04+00:00",
+ "tmdl_sha256": "E608A80B62B68E08401448129259A32EA651FA64E5D0D52EFFC1C54FD3674728",
+ "measures": 114,
+ "measures_covered": 114,
+ "cases": 34,
+ "cells": 59816,
+ "passed": 59816,
+ "failed": 0,
+ "tolerance": "|py - pbi| <= 1e-9 * max(|py|, |pbi|, operand) + 1e-12; exact for text, dates, BLANK"
+}

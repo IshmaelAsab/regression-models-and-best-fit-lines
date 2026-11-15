@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a6368c6e78c64c57c939",
+  "displayName": "Market Potential",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,29 @@
+// G20: By year-month, BOOK at $20
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Calendar'[Year],
+    'Calendar'[Month],
+    TREATAS ( { "BOOK" }, 'Products'[GroupName] ),
+    TREATAS ( { 20 }, 'Products'[FullPrice] ),
+    "Avg Unit Price", [Avg Unit Price],
+    "Units Sold", [Units Sold],
+    "Order Lines", [Order Lines],
+    "Orders", [Orders],
+    "Revenue", [Revenue],
+    "Price Months", [Price Months],
+    "Price Slope", [Price Slope],
+    "Price Intercept", [Price Intercept],
+    "Price R²", [Price R²],
+    "Price Slope SE", [Price Slope SE],
+    "Price Elasticity", [Price Elasticity],
+    "Expected Units", [Expected Units],
+    "Units Residual", [Units Residual],
+    "Book $20 Price Slope", [Book $20 Price Slope],
+    "Book $20 Price R²", [Book $20 Price R²],
+    "Book $20 Elasticity", [Book $20 Elasticity],
+    "Price RMSE", [Price RMSE],
+    "Price MAE", [Price MAE],
+    "Price MAPE", [Price MAPE],
+    "Headline Price", [Headline Price]
+)
+ORDER BY 'Calendar'[Year], 'Calendar'[Month]

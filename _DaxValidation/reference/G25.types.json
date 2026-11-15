@@ -1,0 +1,8 @@
+{
+    "[Revenue]":  "Decimal",
+    "[Avg Unit Price]":  "Decimal",
+    "[Units Sold]":  "Int64",
+    "[Orders]":  "Int64",
+    "Customers[Gender]":  "String",
+    "[Order Lines]":  "Int64"
+}

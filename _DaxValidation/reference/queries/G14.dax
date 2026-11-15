@@ -1,0 +1,34 @@
+// G14: By state
+EVALUATE
+SUMMARIZECOLUMNS (
+    'ZipCensus'[Stab],
+    "Orders", [Orders],
+    "Households", [Households],
+    "Zips", [Zips],
+    "Orders in Census Zips", [Orders in Census Zips],
+    "Penetration", [Penetration],
+    "Orders per 1,000 HH", [Orders per 1,000 HH],
+    "Pen Model Zips", [Pen Model Zips],
+    "Pen Fit Slope", [Pen Fit Slope],
+    "Pen Fit Intercept", [Pen Fit Intercept],
+    "Pen Fit R²", [Pen Fit R²],
+    "Pen R² Income", [Pen R² Income],
+    "Pen R² Education", [Pen R² Education],
+    "Pen R² Public Assistance", [Pen R² Public Assistance],
+    "Expected Orders", [Expected Orders],
+    "Model Orders", [Model Orders],
+    "Orders Residual", [Orders Residual],
+    "Potential Orders", [Potential Orders],
+    "Colour Orders Residual", [Colour Orders Residual],
+    "Headline Penetration", [Headline Penetration],
+    "Fit n", [Fit n],
+    "Fit Slope", [Fit Slope],
+    "Fit Intercept", [Fit Intercept],
+    "Fit R²", [Fit R²],
+    "Fit Slope SE", [Fit Slope SE],
+    "Fit r", [Fit r],
+    "Fit Slope t", [Fit Slope t],
+    "Title Relationship", [Title Relationship],
+    "Headline Relationship", [Headline Relationship]
+)
+ORDER BY 'ZipCensus'[Stab]

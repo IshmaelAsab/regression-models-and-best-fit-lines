@@ -1,0 +1,254 @@
+table ZipCensus
+	lineageTag: 180e3790-7d7e-4bd0-8da0-d071c42e5d48
+
+	column state
+		dataType: string
+		lineageTag: 17a3969f-dc16-4b9d-bc59-906a5bfe8c95
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column zcta5
+		dataType: string
+		lineageTag: 9e573f0f-6666-4797-b282-45f0882d2a5e
+		summarizeBy: none
+		sourceColumn: zcta5
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIPName
+		dataType: string
+		lineageTag: 419f8cf4-a159-41a4-b468-e9e5f8231862
+		summarizeBy: none
+		sourceColumn: ZIPName
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: 3a4c16c8-5862-4ea2-961d-c332b2d1186f
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stab
+		dataType: string
+		lineageTag: 1047f1c7-c265-4251-ba5e-d2ff554eefee
+		summarizeBy: none
+		sourceColumn: Stab
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 93bbe2e2-a7ee-4b79-afb3-1b2a390fe58b
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: a1d9bedb-6988-4836-b492-6bc24ea7e2b7
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LandSQMI
+		dataType: double
+		lineageTag: b4dae80b-fea8-47cd-be0c-fe8a11891f2b
+		summarizeBy: sum
+		sourceColumn: LandSQMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotPop
+		dataType: int64
+		formatString: 0
+		lineageTag: 58c16ec7-f6da-4d49-aa4d-c94648201744
+		summarizeBy: sum
+		sourceColumn: TotPop
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedianAge
+		dataType: double
+		lineageTag: 3755d161-abf0-4335-9df4-26b5e577dbb7
+		summarizeBy: sum
+		sourceColumn: MedianAge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotHHs
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cb368ee-c54c-47b7-b7df-71e949eaa283
+		summarizeBy: sum
+		sourceColumn: TotHHs
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedianHHInc
+		dataType: decimal
+		formatString: \$#,0
+		lineageTag: b9515ca9-32e3-4d3b-ace0-67a85e29ed15
+		summarizeBy: sum
+		sourceColumn: MedianHHInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column AvgHHInc
+		dataType: decimal
+		formatString: \$#,0
+		lineageTag: 3fa333f8-3176-4a69-860e-384e50d36065
+		summarizeBy: sum
+		sourceColumn: AvgHHInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column pctNumHHPubAssist
+		dataType: double
+		lineageTag: 792bacf7-8b94-45f9-b23a-5bdaf71f5018
+		summarizeBy: sum
+		sourceColumn: pctNumHHPubAssist
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PCI
+		dataType: decimal
+		formatString: \$#,0
+		lineageTag: fcbdee4a-f405-4738-9dc1-9fa4040321f2
+		summarizeBy: sum
+		sourceColumn: PCI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column pctPoor
+		dataType: double
+		lineageTag: 849cbaa6-fce7-41c6-9c18-ba52acb52bfc
+		summarizeBy: sum
+		sourceColumn: pctPoor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pctUnemployedCLF
+		dataType: double
+		lineageTag: a43d2539-bfc7-42b4-a961-57ea72a201f8
+		summarizeBy: sum
+		sourceColumn: pctUnemployedCLF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pctWorkAtHome
+		dataType: double
+		lineageTag: 86d53965-0d9b-4600-82c2-94e4d87d40af
+		summarizeBy: sum
+		sourceColumn: pctWorkAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pctHHsWithKids
+		dataType: double
+		lineageTag: 75f02b75-4aa4-473b-9341-0cbc82d35dbd
+		summarizeBy: sum
+		sourceColumn: pctHHsWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHSize
+		dataType: double
+		lineageTag: 64a5f448-02ab-40d0-a2f4-01587e38bd26
+		summarizeBy: sum
+		sourceColumn: AvgHHSize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pctHighSchoolOrMore
+		dataType: double
+		lineageTag: b4831aaa-eb9d-4f9c-9d31-22b4072bc04f
+		summarizeBy: sum
+		sourceColumn: pctHighSchoolOrMore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pctBachelorsormore
+		dataType: double
+		lineageTag: 277fad68-ff50-487a-948b-dd682e3163c0
+		summarizeBy: sum
+		sourceColumn: pctBachelorsormore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pctOwnerOcc
+		dataType: double
+		lineageTag: 4f0050e1-fab4-4cfe-9a92-43dafdf8cd50
+		summarizeBy: sum
+		sourceColumn: pctOwnerOcc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianHValue
+		dataType: decimal
+		formatString: \$#,0
+		lineageTag: adc5476c-797b-4c47-90c7-92ed7fc90353
+		summarizeBy: sum
+		sourceColumn: MedianHValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	/// All orders placed from this zip (all dates). Used by the penetration model universe (reference pattern 11), so the regression does not change with date slicers.
+	column 'Orders (All Time)' = COUNTROWS ( RELATEDTABLE ( Orders ) )
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8074857c-5b8d-413f-ad92-44d634085655
+		summarizeBy: sum
+
+	partition ZipCensus = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_ZipCensus = Source{[Schema="dbo",Item="ZipCensus"]}[Data],
+				    #"Kept Columns" = Table.SelectColumns(dbo_ZipCensus, {"state", "zcta5", "ZIPName", "County", "Stab", "Latitude", "Longitude", "LandSQMI", "TotPop", "MedianAge", "TotHHs", "MedianHHInc", "AvgHHInc", "pctNumHHPubAssist", "PCI", "pctPoor", "pctUnemployedCLF", "pctWorkAtHome", "pctHHsWithKids", "AvgHHSize", "pctHighSchoolOrMore", "pctBachelorsormore", "pctOwnerOcc", "MedianHValue"})
+				in
+				    #"Kept Columns"
+
+	annotation PBI_ResultType = Table
+

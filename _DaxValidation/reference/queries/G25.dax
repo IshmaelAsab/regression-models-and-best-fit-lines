@@ -1,0 +1,11 @@
+// G25: By customer gender
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Customers'[Gender],
+    "Orders", [Orders],
+    "Revenue", [Revenue],
+    "Units Sold", [Units Sold],
+    "Order Lines", [Order Lines],
+    "Avg Unit Price", [Avg Unit Price]
+)
+ORDER BY 'Customers'[Gender]

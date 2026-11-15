@@ -1,0 +1,27 @@
+/// Disconnected selector for the X (input) census variable in the relationship engine.
+table 'Census X'
+	lineageTag: 3f3129d7-268e-4691-a93c-735ae745ee9b
+
+	/// Census variable used as X (input).
+	column 'X Variable'
+		lineageTag: 2497a125-5fe7-46a0-8bbd-1884177f9d95
+		isNameInferred
+		sourceColumn: [X Variable]
+		sortByColumn: 'X Sort'
+
+	column 'X Code'
+		isHidden
+		lineageTag: ba7e5c62-e100-4a4b-9acc-b59369fd6372
+		isNameInferred
+		sourceColumn: [X Code]
+
+	column 'X Sort'
+		isHidden
+		lineageTag: d897372b-f3a7-4c01-8617-63894b65c104
+		isNameInferred
+		sourceColumn: [X Sort]
+
+	partition 'Census X' = calculated
+		mode: import
+		source = DATATABLE ( "X Variable", STRING, "X Code", STRING, "X Sort", INTEGER, { { "% Bachelor's or more", "pctBachelorsormore", 1 }, { "% HH on public assistance", "pctNumHHPubAssist", 2 }, { "Median HH income", "MedianHHInc", 3 }, { "Per-capita income", "PCI", 4 }, { "% Below poverty line", "pctPoor", 5 }, { "% Unemployed", "pctUnemployedCLF", 6 }, { "% Owner occupied", "pctOwnerOcc", 7 }, { "Median home value", "MedianHValue", 8 }, { "% High school or more", "pctHighSchoolOrMore", 9 }, { "% HH with children", "pctHHsWithKids", 10 }, { "Average HH size", "AvgHHSize", 11 }, { "% Working at home", "pctWorkAtHome", 12 }, { "Median age", "MedianAge", 13 } } )
+

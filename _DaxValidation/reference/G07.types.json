@@ -1,0 +1,8 @@
+{
+    "[Subscriber Starts]":  "Int64",
+    "[Headline Demand]":  "String",
+    "Calendar[DOW]":  "String",
+    "[DOW Index]":  "Double",
+    "[Start Days]":  "Int64",
+    "[Avg Starts per Day]":  "Double"
+}

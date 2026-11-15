@@ -1,0 +1,62 @@
+/// Coefficients, confidence intervals and odds/rate ratios for the penetration, fee and price models (notebooks 05-07).
+table 'Model Coefficients'
+	lineageTag: 8e4f3a22-e548-4778-903d-e429216ceca5
+
+	column Model
+		dataType: string
+		lineageTag: 5d76e6c8-b21d-4957-a660-f275529678be
+		sourceColumn: Model
+
+	column Term
+		dataType: string
+		lineageTag: 827e1f42-154b-4a14-91ae-02ded5c7e84f
+		sourceColumn: Term
+
+	column Estimate
+		dataType: double
+		lineageTag: 45ded3ea-26f9-40fa-bbcc-9b58878ecd24
+		summarizeBy: none
+		sourceColumn: Estimate
+
+	column 'CI Low'
+		dataType: double
+		lineageTag: e1a2b5ab-4dc5-4ea5-a86f-eab27dfa5240
+		summarizeBy: none
+		sourceColumn: CI Low
+
+	column 'CI High'
+		dataType: double
+		lineageTag: 70d5c274-e318-4431-95f6-9643e488f383
+		summarizeBy: none
+		sourceColumn: CI High
+
+	column SE
+		dataType: double
+		lineageTag: 97dc7526-9b23-43f0-9900-6fa03997e5cf
+		summarizeBy: none
+		sourceColumn: SE
+
+	column 'P Value'
+		dataType: double
+		lineageTag: 4a6a173a-9776-41cd-a866-906ca01a151b
+		summarizeBy: none
+		sourceColumn: P Value
+
+	column 'Rate Ratio'
+		dataType: double
+		lineageTag: 66069f0c-ee8a-45bf-9887-c71bbac8c2ab
+		summarizeBy: none
+		sourceColumn: Rate Ratio
+
+	partition 'Model Coefficients' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(PythonOutputsFolder & "model_coefficients.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Headers, List.Transform(Table.ColumnNames(Headers), (c) => {c, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"model", type text}, {"term", type text}, {"estimate", type number}, {"ci_low", type number}, {"ci_high", type number}, {"se", type number}, {"p_value", type number}, {"rate_ratio", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"model", "Model"}, {"term", "Term"}, {"estimate", "Estimate"}, {"ci_low", "CI Low"}, {"ci_high", "CI High"}, {"se", "SE"}, {"p_value", "P Value"}, {"rate_ratio", "Rate Ratio"}})
+				in
+				    Renamed
+

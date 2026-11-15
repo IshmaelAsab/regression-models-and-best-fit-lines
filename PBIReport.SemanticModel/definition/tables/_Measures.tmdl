@@ -1,0 +1,1220 @@
+/// Home table for all measures, organised into numbered display folders.
+table _Measures
+	lineageTag: 11df6e78-d6a2-4f3a-b08d-eac5d60c5338
+
+	/// Subscribers whose StartDate falls in the current Calendar context.
+	measure 'Subscriber Starts' = COUNTROWS ( Subscribers )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 46fd0d90-3322-4dd4-9ad4-17d9ef0b47a7
+
+	/// Subscribers still active at the data cut-off (IsActive = 1).
+	measure 'Active Subscribers' = CALCULATE ( COUNTROWS ( Subscribers ), Subscribers[IsActive] = 1 )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: beb44172-14fd-45de-984e-6a80f11058ae
+
+	/// Subscribers whose StopDate falls in the current Calendar context (inactive StopDate relationship).
+	measure 'Subscriber Stops' = CALCULATE ( COUNTROWS ( Subscribers ), USERELATIONSHIP ( Subscribers[StopDate], 'Calendar'[Date] ), NOT ISBLANK ( Subscribers[StopDate] ) )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 18ea532d-914f-4323-a10b-474c486bd588
+
+	/// Number of orders.
+	measure Orders = COUNTROWS ( Orders )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: dcc79c71-804b-4e9c-ade4-04bc2784ebc4
+
+	/// Number of order lines.
+	measure 'Order Lines' = COUNTROWS ( OrderLines )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 94d506ad-1422-49fc-a4f1-4535dd848966
+
+	/// Sum of units on order lines.
+	measure 'Units Sold' = SUM ( OrderLines[NumUnits] )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 025b8630-ddda-4ef3-9e3e-0e867adb96a2
+
+	/// Sum of order total price ($).
+	measure Revenue = SUM ( Orders[TotalPrice] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 00 Base
+		lineageTag: 0fa3a27f-46dd-4dc0-8b2d-2d61ae529063
+
+	/// Average realised unit price across order lines (simple average, as in reference pattern 5).
+	measure 'Avg Unit Price' = AVERAGE ( OrderLines[UnitPrice] )
+		formatString: \$#,0.00
+		displayFolder: 00 Base
+		lineageTag: 286f7e80-51c8-41f4-9f3e-38050e3ad87b
+
+	/// Total households (census TotHHs) for zips in context.
+	measure Households = SUM ( ZipCensus[TotHHs] )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: c861153d-379f-4a89-8d9e-9fb2b10eafe5
+
+	/// Number of census zip codes (ZCTA) in context.
+	measure Zips = COUNTROWS ( ZipCensus )
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: d78b40ed-e9fa-4aad-8546-dc910be7a5d7
+
+	/// Earliest subscriber StartDate in the data (ignores all filters).
+	measure 'First Start Date' = CALCULATE ( MIN ( Subscribers[StartDate] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		displayFolder: 00 Base
+		lineageTag: 2a092197-9293-4c91-a64f-91c367d4d163
+
+	/// Latest subscriber StartDate in the data (ignores all filters); used as a future-date guard.
+	measure 'Last Start Date' = CALCULATE ( MAX ( Subscribers[StartDate] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		displayFolder: 00 Base
+		lineageTag: d263064c-1fb9-4bcb-b7de-5481cb917545
+
+	/// Latest OrderDate in the data (ignores all filters); used as a future-date guard.
+	measure 'Last Order Date' = CALCULATE ( MAX ( Orders[OrderDate] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		displayFolder: 00 Base
+		lineageTag: 0b6061e0-03f3-4702-b877-121d883db7e4
+
+	/// Trailing 7-day moving average of daily subscriber starts (reference pattern 1). Blank after the last start date.
+	measure 'Starts 7D MA' =
+			VAR _d = MAX ( 'Calendar'[Date] )
+			RETURN
+			    IF (
+			        _d <= [Last Start Date] && _d >= [First Start Date] + 6,
+			        DIVIDE ( CALCULATE ( [Subscriber Starts], DATESINPERIOD ( 'Calendar'[Date], _d, -7, DAY ) ), 7 )
+			    )
+		formatString: #,0.0
+		displayFolder: 02 Demand Rhythm
+		lineageTag: f96e3c37-792c-4168-8d62-9e3b67d27e07
+
+	/// Trailing 28-day moving average of daily subscriber starts. Blank after the last start date.
+	measure 'Starts 28D MA' =
+			VAR _d = MAX ( 'Calendar'[Date] )
+			RETURN
+			    IF (
+			        _d <= [Last Start Date] && _d >= [First Start Date] + 27,
+			        DIVIDE ( CALCULATE ( [Subscriber Starts], DATESINPERIOD ( 'Calendar'[Date], _d, -28, DAY ) ), 28 )
+			    )
+		formatString: #,0.0
+		displayFolder: 02 Demand Rhythm
+		lineageTag: bf4e7d03-10c3-49d8-a11a-5ab3ca8b2e97
+
+	/// Calendar days in context between the first and last subscriber start dates (denominator for daily averages).
+	measure 'Start Days' =
+			VAR _first = [First Start Date]
+			VAR _last = [Last Start Date]
+			RETURN
+			    COUNTROWS ( FILTER ( VALUES ( 'Calendar'[Date] ), 'Calendar'[Date] >= _first && 'Calendar'[Date] <= _last ) )
+		formatString: #,0
+		displayFolder: 02 Demand Rhythm
+		lineageTag: 9b810558-13e9-4506-8eb3-5fc753d721be
+
+	/// Subscriber starts divided by calendar days in context (within the data window).
+	measure 'Avg Starts per Day' = DIVIDE ( [Subscriber Starts], [Start Days] )
+		formatString: #,0.0
+		displayFolder: 02 Demand Rhythm
+		lineageTag: f4f95494-f75b-4e78-be3a-e9da71fa07d1
+
+	/// Average starts per day for this day of week divided by the average across all selected days (1.00 = average day).
+	measure 'DOW Index' =
+			DIVIDE (
+			    [Avg Starts per Day],
+			    CALCULATE ( [Avg Starts per Day], ALLSELECTED ( 'Calendar'[DOW] ), ALLSELECTED ( 'Calendar'[DOWint] ) )
+			)
+		formatString: 0.00
+		displayFolder: 02 Demand Rhythm
+		lineageTag: d452c970-5095-48be-b5d6-b7a2c4889d60
+
+	/// Single-day starts relative to their trailing 7-day moving average (blank above day level).
+	measure 'Starts vs 7D MA %' = IF ( HASONEVALUE ( 'Calendar'[Date] ), DIVIDE ( [Subscriber Starts] - [Starts 7D MA], [Starts 7D MA] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02 Demand Rhythm
+		lineageTag: 0ff51fc6-978f-4c8e-9e72-3eb10a0fb360
+
+	/// Value of the selected Census X variable for a single zip (blank otherwise). Default: % Bachelor's or more.
+	measure 'Census X Value' =
+			VAR _c = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( ZipCensus[zcta5] ),
+			        SWITCH (
+			            _c,
+			            "pctBachelorsormore", MAX ( ZipCensus[pctBachelorsormore] ),
+			            "pctNumHHPubAssist", MAX ( ZipCensus[pctNumHHPubAssist] ),
+			            "MedianHHInc", MAX ( ZipCensus[MedianHHInc] ) * 1.0,
+			            "PCI", MAX ( ZipCensus[PCI] ) * 1.0,
+			            "pctPoor", MAX ( ZipCensus[pctPoor] ),
+			            "pctUnemployedCLF", MAX ( ZipCensus[pctUnemployedCLF] ),
+			            "pctOwnerOcc", MAX ( ZipCensus[pctOwnerOcc] ),
+			            "MedianHValue", MAX ( ZipCensus[MedianHValue] ) * 1.0,
+			            "pctHighSchoolOrMore", MAX ( ZipCensus[pctHighSchoolOrMore] ),
+			            "pctHHsWithKids", MAX ( ZipCensus[pctHHsWithKids] ),
+			            "AvgHHSize", MAX ( ZipCensus[AvgHHSize] ),
+			            "pctWorkAtHome", MAX ( ZipCensus[pctWorkAtHome] ),
+			            "MedianAge", MAX ( ZipCensus[MedianAge] )
+			        )
+			    )
+		formatString: #,0.0000
+		isHidden
+		displayFolder: 09 Helpers
+		lineageTag: c056644c-bcfb-459e-9e58-dbf90481c321
+
+	/// Value of the selected Census Y variable for a single zip (blank otherwise). Default: % HH on public assistance.
+	measure 'Census Y Value' =
+			VAR _c = SELECTEDVALUE ( 'Census Y'[Y Code], "pctNumHHPubAssist" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( ZipCensus[zcta5] ),
+			        SWITCH (
+			            _c,
+			            "pctBachelorsormore", MAX ( ZipCensus[pctBachelorsormore] ),
+			            "pctNumHHPubAssist", MAX ( ZipCensus[pctNumHHPubAssist] ),
+			            "MedianHHInc", MAX ( ZipCensus[MedianHHInc] ) * 1.0,
+			            "PCI", MAX ( ZipCensus[PCI] ) * 1.0,
+			            "pctPoor", MAX ( ZipCensus[pctPoor] ),
+			            "pctUnemployedCLF", MAX ( ZipCensus[pctUnemployedCLF] ),
+			            "pctOwnerOcc", MAX ( ZipCensus[pctOwnerOcc] ),
+			            "MedianHValue", MAX ( ZipCensus[MedianHValue] ) * 1.0,
+			            "pctHighSchoolOrMore", MAX ( ZipCensus[pctHighSchoolOrMore] ),
+			            "pctHHsWithKids", MAX ( ZipCensus[pctHHsWithKids] ),
+			            "AvgHHSize", MAX ( ZipCensus[AvgHHSize] ),
+			            "pctWorkAtHome", MAX ( ZipCensus[pctWorkAtHome] ),
+			            "MedianAge", MAX ( ZipCensus[MedianAge] )
+			        )
+			    )
+		formatString: #,0.0000
+		isHidden
+		displayFolder: 09 Helpers
+		lineageTag: 41b8afc8-afe9-402c-922d-563d07950e20
+
+	/// Number of zips with both the selected X and Y values (within slicer selection).
+	measure 'Fit n' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _cy = SELECTEDVALUE ( 'Census Y'[Y Code], "pctNumHHPubAssist" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ), "@y", SWITCH ( _cy, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			RETURN
+			    COUNTROWS ( _t )
+		formatString: #,0
+		displayFolder: 03 Relationship Engine
+		lineageTag: 68d6d211-2260-40a5-a883-3ff5e3bbfd5c
+
+	/// OLS slope of Census Y on Census X across zips in the slicer selection (centred sufficient statistics, reference patterns 2-3; LINESTX used as validation cross-check).
+	measure 'Fit Slope' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _cy = SELECTEDVALUE ( 'Census Y'[Y Code], "pctNumHHPubAssist" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ), "@y", SWITCH ( _cy, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@y] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@y] - _my ) )
+			RETURN
+			    IF ( _n >= 3, DIVIDE ( _sxy, _sxx ) )
+		formatString: #,0.000000
+		displayFolder: 03 Relationship Engine
+		lineageTag: 6dce28eb-88ca-410e-b8f0-f4822ff976d1
+
+	/// OLS intercept of Census Y on Census X across zips in the slicer selection.
+	measure 'Fit Intercept' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _cy = SELECTEDVALUE ( 'Census Y'[Y Code], "pctNumHHPubAssist" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ), "@y", SWITCH ( _cy, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@y] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@y] - _my ) )
+			RETURN
+			    IF ( _n >= 3, _my - DIVIDE ( _sxy, _sxx ) * _mx )
+		formatString: #,0.000000
+		displayFolder: 03 Relationship Engine
+		lineageTag: fbb27cc4-d700-4921-9fa1-d9801b1af5aa
+
+	/// Coefficient of determination of the Census Y on Census X straight line.
+	measure 'Fit R²' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _cy = SELECTEDVALUE ( 'Census Y'[Y Code], "pctNumHHPubAssist" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ), "@y", SWITCH ( _cy, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@y] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _syy = SUMX ( _t, ( [@y] - _my ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@y] - _my ) )
+			RETURN
+			    IF ( _n >= 3, DIVIDE ( _sxy ^ 2, _sxx * _syy ) )
+		formatString: 0.000
+		displayFolder: 03 Relationship Engine
+		lineageTag: ca0750a1-f5d1-4ec1-a420-d11947cfab00
+
+	/// Standard error of the OLS slope (for t-statistic and confidence interval).
+	measure 'Fit Slope SE' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _cy = SELECTEDVALUE ( 'Census Y'[Y Code], "pctNumHHPubAssist" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ), "@y", SWITCH ( _cy, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        NOT ISBLANK ( [@x] ) && NOT ISBLANK ( [@y] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@y] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _syy = SUMX ( _t, ( [@y] - _my ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@y] - _my ) )
+			VAR _r2 = DIVIDE ( _sxy ^ 2, _sxx * _syy )
+			RETURN
+			    IF ( _n >= 3, SQRT ( DIVIDE ( _syy * ( 1 - _r2 ), _n - 2 ) / _sxx ) )
+		formatString: #,0.000000
+		displayFolder: 03 Relationship Engine
+		lineageTag: 9306c37f-7e1c-4818-98f3-31f4234ac03c
+
+	/// Pearson correlation between Census X and Y (sign of slope × square root of R²).
+	measure 'Fit r' =
+			VAR _b1 = [Fit Slope]
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), SIGN ( _b1 ) * SQRT ( [Fit R²] ) )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 03 Relationship Engine
+		lineageTag: bbbed54d-5a02-4589-9c3e-e6a51729b8e2
+
+	/// t-statistic of the slope (slope ÷ standard error).
+	measure 'Fit Slope t' = DIVIDE ( [Fit Slope], [Fit Slope SE] )
+		formatString: 0.00
+		displayFolder: 03 Relationship Engine
+		lineageTag: 974d2742-5c74-464c-90fb-f50cd19df9ea
+
+	/// Value of the best-fit line at this zip's X (single zip only).
+	measure 'Fitted Y' =
+			VAR _x = [Census X Value]
+			RETURN
+			    IF ( NOT ISBLANK ( _x ) && NOT ISBLANK ( [Census Y Value] ), [Fit Intercept] + [Fit Slope] * _x )
+		formatString: #,0.0000
+		displayFolder: 03 Relationship Engine
+		lineageTag: 56e8c41c-6967-4670-8c31-d29d36702caf
+
+	/// Actual Y minus fitted Y for a single zip.
+	measure 'Residual Y' =
+			VAR _f = [Fitted Y]
+			RETURN
+			    IF ( NOT ISBLANK ( _f ), [Census Y Value] - _f )
+		formatString: +#,0.0000;-#,0.0000;0
+		displayFolder: 03 Relationship Engine
+		lineageTag: f2dc9f15-0ad6-47b5-b44e-4c14eb0b42ad
+
+	/// Dynamic chart title for the relationship page.
+	measure 'Title Relationship' = SELECTEDVALUE ( 'Census Y'[Y Variable], "% HH on public assistance" ) & " vs " & SELECTEDVALUE ( 'Census X'[X Variable], "% Bachelor's or more" )
+		displayFolder: 09 Helpers
+		lineageTag: f0c2b627-28c0-4872-9235-98ec9e459d3c
+
+	/// Orders whose ZipCode matches a census zip (excludes the 3.4% of orders with no census match).
+	measure 'Orders in Census Zips' = CALCULATE ( [Orders], KEEPFILTERS ( FILTER ( ALL ( ZipCensus[zcta5] ), NOT ISBLANK ( ZipCensus[zcta5] ) ) ) )
+		formatString: #,0
+		displayFolder: 04 Penetration
+		lineageTag: 73a83dd5-5e18-40b7-bad1-c1677d405a70
+
+	/// Orders per household: orders in census zips ÷ census households (reference pattern 11).
+	measure Penetration = DIVIDE ( [Orders in Census Zips], [Households] )
+		formatString: 0.000%
+		displayFolder: 04 Penetration
+		lineageTag: 809640ce-2628-465e-80cd-1ae712273c3b
+
+	/// Penetration expressed as orders per 1,000 households.
+	measure 'Orders per 1,000 HH' = [Penetration] * 1000
+		formatString: #,0.00
+		displayFolder: 04 Penetration
+		lineageTag: d153b52f-ad98-4151-af74-2cb2477e1bb4
+
+	/// Zips in the penetration model universe: at least 1,000 households and at least one order (chapter rule), with a non-blank selected Census X.
+	measure 'Pen Model Zips' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@hh", ZipCensus[TotHHs], "@o", ZipCensus[Orders (All Time)], "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			RETURN
+			    COUNTROWS ( _t )
+		formatString: #,0
+		displayFolder: 04 Penetration
+		lineageTag: 9e1568d5-aeac-405d-a421-d4dc3858be9e
+
+	/// OLS slope of zip penetration (all-time orders ÷ households) on the selected Census X over the model universe (centred sufficient statistics; reference pattern 11).
+	measure 'Pen Fit Slope' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@hh", ZipCensus[TotHHs], "@o", ZipCensus[Orders (All Time)], "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@o] / [@hh] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@o] / [@hh] - _my ) )
+			RETURN
+			    IF ( _n >= 3, DIVIDE ( _sxy, _sxx ) )
+		formatString: 0.000E+00
+		displayFolder: 04 Penetration
+		lineageTag: 6f3daf3a-4f18-4547-b75f-6f1bdd8cab4c
+
+	/// OLS intercept of zip penetration on the selected Census X (model universe).
+	measure 'Pen Fit Intercept' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@hh", ZipCensus[TotHHs], "@o", ZipCensus[Orders (All Time)], "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@o] / [@hh] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@o] / [@hh] - _my ) )
+			RETURN
+			    IF ( _n >= 3, _my - DIVIDE ( _sxy, _sxx ) * _mx )
+		formatString: 0.000E+00
+		displayFolder: 04 Penetration
+		lineageTag: ec3afa85-83b3-4b38-8ece-de217b60c8a1
+
+	/// R² of zip penetration on the selected Census X (model universe).
+	measure 'Pen Fit R²' =
+			VAR _cx = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS ( CALCULATETABLE ( ZipCensus, ALLSELECTED ( ZipCensus ) ), "@hh", ZipCensus[TotHHs], "@o", ZipCensus[Orders (All Time)], "@x", SWITCH ( _cx, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] ) ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _mx = DIVIDE ( SUMX ( _t, [@x] ), _n )
+			VAR _my = DIVIDE ( SUMX ( _t, [@o] / [@hh] ), _n )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _syy = SUMX ( _t, ( [@o] / [@hh] - _my ) ^ 2 )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@o] / [@hh] - _my ) )
+			RETURN
+			    IF ( _n >= 3, DIVIDE ( _sxy ^ 2, _sxx * _syy ) )
+		formatString: 0.000
+		displayFolder: 04 Penetration
+		lineageTag: abab05ba-d836-4108-8c20-b3adff1d89e2
+
+	/// R² of zip penetration on median household income alone (model universe).
+	measure 'Pen R² Income' = CALCULATE ( [Pen Fit R²], TREATAS ( { "MedianHHInc" }, 'Census X'[X Code] ) )
+		formatString: 0.000
+		displayFolder: 04 Penetration
+		lineageTag: 43dd4908-bf43-4aab-b301-cafe47e9cb66
+
+	/// R² of zip penetration on % adults with a bachelor's degree or more (model universe).
+	measure 'Pen R² Education' = CALCULATE ( [Pen Fit R²], TREATAS ( { "pctBachelorsormore" }, 'Census X'[X Code] ) )
+		formatString: 0.000
+		displayFolder: 04 Penetration
+		lineageTag: 23908204-6561-4d9f-bcd5-bf50396bb959
+
+	/// R² of zip penetration on % households on public assistance (model universe).
+	measure 'Pen R² Public Assistance' = CALCULATE ( [Pen Fit R²], TREATAS ( { "pctNumHHPubAssist" }, 'Census X'[X Code] ) )
+		formatString: 0.000
+		displayFolder: 04 Penetration
+		lineageTag: b05e3813-14e6-47e2-b619-7625bffaa092
+
+	/// All-time orders predicted by the one-variable penetration line (selected Census X) × households, summed over model-universe zips in context.
+	measure 'Expected Orders' =
+			VAR _b0 = [Pen Fit Intercept]
+			VAR _b1 = [Pen Fit Slope]
+			VAR _c = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS (
+			            ZipCensus,
+			            "@hh", ZipCensus[TotHHs],
+			            "@o", ZipCensus[Orders (All Time)],
+			            "@x", SWITCH ( _c, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] )
+			        ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), SUMX ( _t, ( _b0 + _b1 * [@x] ) * [@hh] ) )
+		formatString: #,0
+		displayFolder: 04 Penetration
+		lineageTag: 76d0f12a-5966-4995-b3e7-f05c9a92509f
+
+	/// All-time orders over model-universe zips in context (comparable to Expected Orders).
+	measure 'Model Orders' =
+			VAR _c = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS (
+			            ZipCensus,
+			            "@hh", ZipCensus[TotHHs],
+			            "@o", ZipCensus[Orders (All Time)],
+			            "@x", SWITCH ( _c, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] )
+			        ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			RETURN
+			    SUMX ( _t, [@o] )
+		formatString: #,0
+		displayFolder: 04 Penetration
+		lineageTag: 318c8ddf-dba4-488d-aad9-9481fc3354b6
+
+	/// Actual minus expected orders in model-universe zips (negative = under-penetrated).
+	measure 'Orders Residual' =
+			VAR _e = [Expected Orders]
+			RETURN
+			    IF ( NOT ISBLANK ( _e ), [Model Orders] - _e )
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 Penetration
+		lineageTag: fe9c3ec6-e79b-4728-aefa-0c7fa1c6b6d8
+
+	/// Sum over zips of max(0, expected − actual orders): the order gap in under-penetrated zips.
+	measure 'Potential Orders' =
+			VAR _b0 = [Pen Fit Intercept]
+			VAR _b1 = [Pen Fit Slope]
+			VAR _c = SELECTEDVALUE ( 'Census X'[X Code], "pctBachelorsormore" )
+			VAR _t =
+			    FILTER (
+			        SELECTCOLUMNS (
+			            ZipCensus,
+			            "@hh", ZipCensus[TotHHs],
+			            "@o", ZipCensus[Orders (All Time)],
+			            "@x", SWITCH ( _c, "pctBachelorsormore", ZipCensus[pctBachelorsormore], "pctNumHHPubAssist", ZipCensus[pctNumHHPubAssist], "MedianHHInc", ZipCensus[MedianHHInc] * 1.0, "PCI", ZipCensus[PCI] * 1.0, "pctPoor", ZipCensus[pctPoor], "pctUnemployedCLF", ZipCensus[pctUnemployedCLF], "pctOwnerOcc", ZipCensus[pctOwnerOcc], "MedianHValue", ZipCensus[MedianHValue] * 1.0, "pctHighSchoolOrMore", ZipCensus[pctHighSchoolOrMore], "pctHHsWithKids", ZipCensus[pctHHsWithKids], "AvgHHSize", ZipCensus[AvgHHSize], "pctWorkAtHome", ZipCensus[pctWorkAtHome], "MedianAge", ZipCensus[MedianAge] )
+			        ),
+			        [@hh] >= 1000 && [@o] > 0 && NOT ISBLANK ( [@x] )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), SUMX ( _t, MAX ( 0, ( _b0 + _b1 * [@x] ) * [@hh] - [@o] ) ) )
+		formatString: #,0
+		displayFolder: 04 Penetration
+		lineageTag: 72744d47-b83a-4a2e-a78e-a73f8ce58576
+
+	/// Conditional-format colour: teal when a zip over-performs its expected orders, red when it under-performs.
+	measure 'Colour Orders Residual' =
+			VAR _r = [Orders Residual]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _r ), BLANK (), _r >= 0, "#007C92", "#E60000" )
+		isHidden
+		displayFolder: 09 Helpers
+		lineageTag: 93ecd89a-177c-43ff-ade9-4bc41e0f4f78
+
+	/// Number of months with sales for the products in context (unit of analysis for the price-volume line).
+	measure 'Price Months' =
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    COUNTROWS ( _t )
+		formatString: #,0
+		displayFolder: 05 Price & Volume
+		lineageTag: 18f66526-699d-4655-add1-930c29aa4e22
+
+	/// Units sold per month change for each $1 increase in the month's average unit price (OLS over months; reference pattern 5). BLANK when fewer than 3 months or the average price never varies. Filter products to a comparable slice, e.g. BOOK at full price $20.
+	measure 'Price Slope' =
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3 && MAXX ( _t, [@x] ) > MINX ( _t, [@x] ), MAXX ( LINESTX ( _t, [@y], [@x] ), [Slope1] ) )
+		formatString: #,0.000
+		displayFolder: 05 Price & Volume
+		lineageTag: 70803e7b-9c59-45c7-9286-0f8467b532bf
+
+	/// Intercept of the monthly price-volume line. BLANK when fewer than 3 months or the average price never varies.
+	measure 'Price Intercept' =
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3 && MAXX ( _t, [@x] ) > MINX ( _t, [@x] ), MAXX ( LINESTX ( _t, [@y], [@x] ), [Intercept] ) )
+		formatString: #,0.000
+		displayFolder: 05 Price & Volume
+		lineageTag: 8a92a3c3-8ee9-47a3-9be8-a8fdb305d05f
+
+	/// R² of the monthly price-volume line. BLANK when fewer than 3 months or the average price never varies.
+	measure 'Price R²' =
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3 && MAXX ( _t, [@x] ) > MINX ( _t, [@x] ), MAXX ( LINESTX ( _t, [@y], [@x] ), [CoefficientOfDetermination] ) )
+		formatString: 0.000
+		displayFolder: 05 Price & Volume
+		lineageTag: ba95999a-44de-4bd8-8b3c-7fc6ae09ceab
+
+	/// Standard error of the price slope (ordinary OLS; Python adds HAC errors). BLANK when fewer than 3 months or the average price never varies.
+	measure 'Price Slope SE' =
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3 && MAXX ( _t, [@x] ) > MINX ( _t, [@x] ), MAXX ( LINESTX ( _t, [@y], [@x] ), [StandardErrorSlope1] ) )
+		formatString: #,0.000
+		displayFolder: 05 Price & Volume
+		lineageTag: 22fa2c65-7c92-4029-8bc0-701547c5cd99
+
+	/// Log-log slope: % change in monthly units for a 1% change in average price (below -1 = elastic). BLANK when fewer than 3 months or the average price never varies.
+	measure 'Price Elasticity' =
+			VAR _t =
+			    FILTER (
+			        CALCULATETABLE (
+			            ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			            ALLSELECTED ( 'Calendar' )
+			        ),
+			        [@x] > 0 && [@y] > 0
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3 && MAXX ( _t, [@x] ) > MINX ( _t, [@x] ), MAXX ( LINESTX ( _t, LN ( [@y] ), LN ( [@x] ) ), [Slope1] ) )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05 Price & Volume
+		lineageTag: 2d87ba86-0273-4eb5-8580-05b45b87dfda
+
+	/// Units predicted by the price line from each month's average price, summed over months in context.
+	measure 'Expected Units' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _t = ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price] )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), SUMX ( _t, _b0 + _b1 * [@x] ) )
+		formatString: #,0.0
+		displayFolder: 05 Price & Volume
+		lineageTag: 7ec16ae1-8053-4c57-8805-1402d73daa55
+
+	/// Actual minus expected units (positive = month sold more than price alone explains).
+	measure 'Units Residual' =
+			VAR _e = [Expected Units]
+			RETURN
+			    IF ( NOT ISBLANK ( _e ), [Units Sold] - _e )
+		formatString: +#,0.0;-#,0.0;0
+		displayFolder: 05 Price & Volume
+		lineageTag: 8eb293cd-8acf-4aee-b73d-ef18339eacd7
+
+	/// Price Slope for the reference slice: product group BOOK at full price $20 (all months).
+	measure 'Book $20 Price Slope' = CALCULATE ( [Price Slope], REMOVEFILTERS ( Products ), REMOVEFILTERS ( 'Calendar' ), Products[GroupName] = "BOOK", Products[FullPrice] = 20 )
+		formatString: #,0.000
+		displayFolder: 05 Price & Volume
+		lineageTag: cdf8ad6c-8628-41b3-84d2-f9a971ea36f9
+
+	/// Price R² for BOOK at full price $20 (all months).
+	measure 'Book $20 Price R²' = CALCULATE ( [Price R²], REMOVEFILTERS ( Products ), REMOVEFILTERS ( 'Calendar' ), Products[GroupName] = "BOOK", Products[FullPrice] = 20 )
+		formatString: 0.000
+		displayFolder: 05 Price & Volume
+		lineageTag: def162fa-1fde-4f6f-967f-bce47e38cd4b
+
+	/// Log-log price elasticity for BOOK at full price $20 (all months).
+	measure 'Book $20 Elasticity' = CALCULATE ( [Price Elasticity], REMOVEFILTERS ( Products ), REMOVEFILTERS ( 'Calendar' ), Products[GroupName] = "BOOK", Products[FullPrice] = 20 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05 Price & Volume
+		lineageTag: 8e84b5cd-f7f9-485f-b4de-6dd736971118
+
+	/// Root mean squared error of the price line across months in the selection (units).
+	measure 'Price RMSE' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), SQRT ( AVERAGEX ( _t, ( [@y] - ( _b0 + _b1 * [@x] ) ) ^ 2 ) ) )
+		formatString: #,0.0
+		displayFolder: 07 Model Quality
+		lineageTag: 5c4ca659-6c47-41df-b1e5-b2d6d569d287
+
+	/// Mean absolute error of the price line across months in the selection (units).
+	measure 'Price MAE' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), AVERAGEX ( _t, ABS ( [@y] - ( _b0 + _b1 * [@x] ) ) ) )
+		formatString: #,0.0
+		displayFolder: 07 Model Quality
+		lineageTag: f9c660f4-c4fd-4e8e-a917-42c00b3d2082
+
+	/// Mean absolute percentage error of the price line across months in the selection.
+	measure 'Price MAPE' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), AVERAGEX ( FILTER ( _t, [@y] > 0 ), ABS ( [@y] - ( _b0 + _b1 * [@x] ) ) / [@y] ) )
+		formatString: 0.0%
+		displayFolder: 07 Model Quality
+		lineageTag: c4a53bbb-2a81-4f1d-a951-6d34720ae93d
+
+	/// Subscribers who started 2004-01-01 to 2005-12-31 (fee-retention cohort).
+	measure 'Cohort Subscribers' = CALCULATE ( COUNTROWS ( Subscribers ), Subscribers[Is 2004-05 Cohort] = 1 )
+		formatString: #,0
+		displayFolder: 06 Fee & Retention
+		lineageTag: f4c22029-0270-4c58-857a-0f9cd7e2e6b4
+
+	/// Cohort subscribers who stopped within their first 365 days with a recorded stop type.
+	measure 'First-Year Stops' = CALCULATE ( COUNTROWS ( Subscribers ), Subscribers[Is 2004-05 Cohort] = 1, Subscribers[Is First-Year Stop] = 1 )
+		formatString: #,0
+		displayFolder: 06 Fee & Retention
+		lineageTag: 47c1b796-dccc-4dc5-8414-a6a9f6744d63
+
+	/// First-year stops ÷ cohort subscribers (reference patterns 7, 8 and 10).
+	measure 'First-Year Stop Rate' = DIVIDE ( [First-Year Stops], [Cohort Subscribers] )
+		formatString: 0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: 0a46e409-33dc-490b-b1ae-a04986b20e39
+
+	/// Lower bound of the 95% Wilson score interval for the first-year stop rate.
+	measure 'Stop Rate Wilson Low' =
+			VAR _n = [Cohort Subscribers]
+			VAR _p = [First-Year Stop Rate]
+			VAR _z = 1.959963984540054
+			RETURN
+			    IF ( _n > 0, ( _p + _z ^ 2 / ( 2 * _n ) - _z * SQRT ( _p * ( 1 - _p ) / _n + _z ^ 2 / ( 4 * _n ^ 2 ) ) ) / ( 1 + _z ^ 2 / _n ) )
+		formatString: 0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: 9e968029-f286-462b-a2c9-19f9bce0d7fe
+
+	/// Upper bound of the 95% Wilson score interval for the first-year stop rate.
+	measure 'Stop Rate Wilson High' =
+			VAR _n = [Cohort Subscribers]
+			VAR _p = [First-Year Stop Rate]
+			VAR _z = 1.959963984540054
+			RETURN
+			    IF ( _n > 0, ( _p + _z ^ 2 / ( 2 * _n ) + _z * SQRT ( _p * ( 1 - _p ) / _n + _z ^ 2 / ( 4 * _n ^ 2 ) ) ) / ( 1 + _z ^ 2 / _n ) )
+		formatString: 0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: 9e5ae48f-1c41-483c-b6c9-a0301e522bca
+
+	/// Number of monthly-fee groups with at least one cohort subscriber in the selection.
+	measure 'Fee Groups with Subscribers' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			RETURN
+			    COUNTROWS ( _t )
+		formatString: #,0
+		displayFolder: 06 Fee & Retention
+		lineageTag: 8a67e2e8-49c6-4f17-bb97-b8d887fdaddc
+
+	/// Unweighted OLS slope of first-year stop rate on monthly fee across fee groups (every group counts equally).
+	measure 'OLS Fee Slope' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers], "@p", [First-Year Stop Rate] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3, MAXX ( LINESTX ( _t, [@p], 'Fee Groups'[Monthly Fee] ), [Slope1] ) )
+		formatString: 0.000000
+		displayFolder: 06 Fee & Retention
+		lineageTag: 9dce5946-c0b0-498e-8bba-34f8ade67e3a
+
+	/// Unweighted OLS intercept of first-year stop rate on monthly fee across fee groups.
+	measure 'OLS Fee Intercept' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers], "@p", [First-Year Stop Rate] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3, MAXX ( LINESTX ( _t, [@p], 'Fee Groups'[Monthly Fee] ), [Intercept] ) )
+		formatString: 0.000000
+		displayFolder: 06 Fee & Retention
+		lineageTag: bf334d78-bc13-4036-b682-cb96e25943a0
+
+	/// R² of the unweighted fee-group regression.
+	measure 'OLS Fee R²' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers], "@p", [First-Year Stop Rate] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3, MAXX ( LINESTX ( _t, [@p], 'Fee Groups'[Monthly Fee] ), [CoefficientOfDetermination] ) )
+		formatString: 0.000
+		displayFolder: 06 Fee & Retention
+		lineageTag: 0026ca7e-b0ec-489c-b5f4-1f31e816c022
+
+	/// Weighted least-squares slope of first-year stop rate on monthly fee, each fee group weighted by its subscribers (reference pattern 9, aligned stop definition).
+	measure 'WLS Fee Slope' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers], "@p", [First-Year Stop Rate] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			VAR _n = SUMX ( _t, [@n] )
+			VAR _sx = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] )
+			VAR _sy = SUMX ( _t, [@n] * [@p] )
+			VAR _sxx = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] ^ 2 )
+			VAR _sxy = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] * [@p] )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3, DIVIDE ( _n * _sxy - _sx * _sy, _n * _sxx - _sx * _sx ) )
+		formatString: 0.000000
+		displayFolder: 06 Fee & Retention
+		lineageTag: 3c02db0a-b2fd-425c-b93a-e9780b0f207c
+
+	/// Weighted least-squares intercept of first-year stop rate on monthly fee.
+	measure 'WLS Fee Intercept' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers], "@p", [First-Year Stop Rate] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			VAR _n = SUMX ( _t, [@n] )
+			VAR _sx = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] )
+			VAR _sy = SUMX ( _t, [@n] * [@p] )
+			VAR _b1 = [WLS Fee Slope]
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), DIVIDE ( _sy - _sx * _b1, _n ) )
+		formatString: 0.000000
+		displayFolder: 06 Fee & Retention
+		lineageTag: 76627986-6eff-43ce-a79b-6eab340ac757
+
+	/// Weighted R² of the fee-group regression.
+	measure 'WLS Fee R²' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers], "@p", [First-Year Stop Rate] ), [@n] > 0 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			VAR _n = SUMX ( _t, [@n] )
+			VAR _sx = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] )
+			VAR _sy = SUMX ( _t, [@n] * [@p] )
+			VAR _sxx = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] ^ 2 )
+			VAR _sxy = SUMX ( _t, [@n] * 'Fee Groups'[Monthly Fee] * [@p] )
+			VAR _syy = SUMX ( _t, [@n] * [@p] ^ 2 )
+			RETURN
+			    IF ( COUNTROWS ( _t ) >= 3, DIVIDE ( ( _n * _sxy - _sx * _sy ) ^ 2, ( _n * _sxx - _sx * _sx ) * ( _n * _syy - _sy * _sy ) ) )
+		formatString: 0.000
+		displayFolder: 06 Fee & Retention
+		lineageTag: 012ce539-dfa4-4acc-98b6-c13140cadda3
+
+	/// Change in first-year stop rate for a $10 higher monthly fee (WLS slope × 10), in percentage points.
+	measure 'Stop Rate per $10 Fee' = [WLS Fee Slope] * 10
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: c4888ff9-651c-49db-bc0b-cce0509507e1
+
+	/// Stop rate predicted by the weighted line at each fee, subscriber-weighted across fee groups in context.
+	measure 'Expected Stop Rate (WLS)' =
+			VAR _b0 = [WLS Fee Intercept]
+			VAR _b1 = [WLS Fee Slope]
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers] ), [@n] > 0 )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), DIVIDE ( SUMX ( _t, [@n] * ( _b0 + _b1 * 'Fee Groups'[Monthly Fee] ) ), SUMX ( _t, [@n] ) ) )
+		formatString: 0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: 34c9a250-ad99-4a7c-a504-56fa6ab801e1
+
+	/// Stop rate predicted by the unweighted line at each fee, subscriber-weighted across fee groups in context.
+	measure 'Expected Stop Rate (OLS)' =
+			VAR _b0 = [OLS Fee Intercept]
+			VAR _b1 = [OLS Fee Slope]
+			VAR _t = FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers] ), [@n] > 0 )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), DIVIDE ( SUMX ( _t, [@n] * ( _b0 + _b1 * 'Fee Groups'[Monthly Fee] ) ), SUMX ( _t, [@n] ) ) )
+		formatString: 0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: 0e3de13b-ca75-4fe3-9b30-540f126bcf37
+
+	/// Actual minus WLS-expected first-year stop rate.
+	measure 'Fee Residual' =
+			VAR _e = [Expected Stop Rate (WLS)]
+			RETURN
+			    IF ( NOT ISBLANK ( _e ), [First-Year Stop Rate] - _e )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 06 Fee & Retention
+		lineageTag: 5856d942-49a7-4b29-b667-a06166b1c455
+
+	/// Average initial monthly fee of cohort subscribers.
+	measure 'Avg Cohort Fee' = CALCULATE ( AVERAGE ( Subscribers[MonthlyFee] ), Subscribers[Is 2004-05 Cohort] = 1 )
+		formatString: \$#,0.00
+		displayFolder: 06 Fee & Retention
+		lineageTag: aa6dd4f1-134d-4f0c-a89d-fa01a0fbeedd
+
+	/// 1 when a fee group has fewer than 100 cohort subscribers (approved Q7: shown, weighted, flagged).
+	measure 'Small Fee Group Flag' =
+			VAR _n = [Cohort Subscribers]
+			RETURN
+			    IF ( HASONEVALUE ( 'Fee Groups'[Monthly Fee] ) && _n > 0, IF ( _n < 100, 1, 0 ) )
+		formatString: 0
+		displayFolder: 06 Fee & Retention
+		lineageTag: 43e97310-61b2-47b5-832f-6504585feff5
+
+	/// Months in the selected expected-value decile (NTILE(10) on expected units, descending; reference pattern 6).
+	measure 'Decile Months' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _d = SELECTEDVALUE ( 'Decile'[Decile] )
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			VAR _s = ADDCOLUMNS ( _t, "@e", _b0 + _b1 * [@x] )
+			VAR _n = COUNTROWS ( _s )
+			VAR _q = QUOTIENT ( _n, 10 )
+			VAR _r = MOD ( _n, 10 )
+			VAR _k = ADDCOLUMNS ( _s, "@rk", RANKX ( _s, [@e], , DESC, SKIP ) )
+			VAR _dec = ADDCOLUMNS ( _k, "@d", IF ( [@rk] <= _r * ( _q + 1 ), ROUNDUP ( [@rk] / ( _q + 1 ), 0 ), _r + ROUNDUP ( ( [@rk] - _r * ( _q + 1 ) ) / _q, 0 ) ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ) && NOT ISBLANK ( _d ) && _n >= 10, COUNTROWS ( FILTER ( _dec, [@d] = _d ) ) )
+		formatString: #,0
+		displayFolder: 07 Model Quality
+		lineageTag: 5555ad7e-9277-4643-989a-f5d5ed115a8b
+
+	/// Average actual monthly units in the selected expected-value decile.
+	measure 'Decile Actual Units' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _d = SELECTEDVALUE ( 'Decile'[Decile] )
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			VAR _s = ADDCOLUMNS ( _t, "@e", _b0 + _b1 * [@x] )
+			VAR _n = COUNTROWS ( _s )
+			VAR _q = QUOTIENT ( _n, 10 )
+			VAR _r = MOD ( _n, 10 )
+			VAR _k = ADDCOLUMNS ( _s, "@rk", RANKX ( _s, [@e], , DESC, SKIP ) )
+			VAR _dec = ADDCOLUMNS ( _k, "@d", IF ( [@rk] <= _r * ( _q + 1 ), ROUNDUP ( [@rk] / ( _q + 1 ), 0 ), _r + ROUNDUP ( ( [@rk] - _r * ( _q + 1 ) ) / _q, 0 ) ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ) && NOT ISBLANK ( _d ) && _n >= 10, AVERAGEX ( FILTER ( _dec, [@d] = _d ), [@y] ) )
+		formatString: #,0.0
+		displayFolder: 07 Model Quality
+		lineageTag: ed829383-ef07-44bf-88f9-e2a5f6971500
+
+	/// Average expected monthly units in the selected expected-value decile.
+	measure 'Decile Expected Units' =
+			VAR _b0 = [Price Intercept]
+			VAR _b1 = [Price Slope]
+			VAR _d = SELECTEDVALUE ( 'Decile'[Decile] )
+			VAR _t =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( SUMMARIZE ( OrderLines, 'Calendar'[Year], 'Calendar'[Month] ), "@x", [Avg Unit Price], "@y", [Units Sold] ),
+			        ALLSELECTED ( 'Calendar' )
+			    )
+			VAR _s = ADDCOLUMNS ( _t, "@e", _b0 + _b1 * [@x] )
+			VAR _n = COUNTROWS ( _s )
+			VAR _q = QUOTIENT ( _n, 10 )
+			VAR _r = MOD ( _n, 10 )
+			VAR _k = ADDCOLUMNS ( _s, "@rk", RANKX ( _s, [@e], , DESC, SKIP ) )
+			VAR _dec = ADDCOLUMNS ( _k, "@d", IF ( [@rk] <= _r * ( _q + 1 ), ROUNDUP ( [@rk] / ( _q + 1 ), 0 ), _r + ROUNDUP ( ( [@rk] - _r * ( _q + 1 ) ) / _q, 0 ) ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ) && NOT ISBLANK ( _d ) && _n >= 10, AVERAGEX ( FILTER ( _dec, [@d] = _d ), [@e] ) )
+		formatString: #,0.0
+		displayFolder: 07 Model Quality
+		lineageTag: bc2d6baa-b227-4078-9ce8-d685daac3582
+
+	/// Average actual units in decile 1 (highest expected) divided by decile 10 (lowest expected). H6 threshold: 1.5x.
+	measure 'Lift Top vs Bottom Decile' =
+			DIVIDE (
+			    CALCULATE ( [Decile Actual Units], TREATAS ( { 1 }, 'Decile'[Decile] ) ),
+			    CALCULATE ( [Decile Actual Units], TREATAS ( { 10 }, 'Decile'[Decile] ) )
+			)
+		formatString: 0.00"x"
+		displayFolder: 07 Model Quality
+		lineageTag: 410c93ba-82fd-4d71-ad07-d94c62bba607
+
+	/// Selected what-if change in monthly fee ($); 0 when nothing is selected.
+	measure 'Fee Change Value' = SELECTEDVALUE ( 'Fee Change'[Fee Change], 0 )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: 08 Scenario
+		lineageTag: 61936230-3e76-4c59-be85-c9e8d0c18084
+
+	/// Average cohort monthly fee after applying the fee change.
+	measure 'Scenario Avg Fee' = [Avg Cohort Fee] + [Fee Change Value]
+		formatString: \$#,0.00
+		displayFolder: 08 Scenario
+		lineageTag: 0e6619cc-8a89-481f-84e0-7f2be213c521
+
+	/// First-year stop rate expected by the weighted line if every fee changes by the selected amount.
+	measure 'Scenario Stop Rate' =
+			VAR _e = [Expected Stop Rate (WLS)]
+			RETURN
+			    IF ( NOT ISBLANK ( _e ), _e + [WLS Fee Slope] * [Fee Change Value] )
+		formatString: 0.0%
+		displayFolder: 08 Scenario
+		lineageTag: 02e89b55-5b0f-42c2-a3dd-1291e24f2cc9
+
+	/// Additional first-year stops implied by the fee change (WLS slope × fee change × cohort subscribers).
+	measure 'Scenario Extra Stops' =
+			VAR _b1 = [WLS Fee Slope]
+			RETURN
+			    IF ( NOT ISBLANK ( _b1 ), _b1 * [Fee Change Value] * [Cohort Subscribers] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 08 Scenario
+		lineageTag: 0da8f37c-81f1-421e-80df-d534feabf211
+
+	/// Indicative annual fee revenue lost from additional first-year stops (max(0, extra stops) × scenario average fee × 12). Zero when the change reduces stops.
+	measure 'Scenario Revenue at Risk' =
+			VAR _x = [Scenario Extra Stops]
+			RETURN
+			    IF ( NOT ISBLANK ( _x ), MAX ( 0, _x ) * [Scenario Avg Fee] * 12 )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 08 Scenario
+		lineageTag: ad8c0785-fa08-4b52-b004-703f6e4ab9dd
+
+	/// Lowest monthly fee among fee groups with at least 100 cohort subscribers (lower edge of safe interpolation).
+	measure 'Observed Fee Min' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers] ), [@n] >= 100 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			RETURN
+			    MINX ( _t, 'Fee Groups'[Monthly Fee] )
+		formatString: \$#,0.00
+		displayFolder: 08 Scenario
+		lineageTag: 963932ec-0a58-48dd-92b7-5cdb687698b4
+
+	/// Highest monthly fee among fee groups with at least 100 cohort subscribers (upper edge of safe interpolation).
+	measure 'Observed Fee Max' =
+			VAR _t =
+			    CALCULATETABLE (
+			        FILTER ( ADDCOLUMNS ( VALUES ( 'Fee Groups'[Monthly Fee] ), "@n", [Cohort Subscribers] ), [@n] >= 100 ),
+			        ALLSELECTED ( 'Fee Groups' )
+			    )
+			RETURN
+			    MAXX ( _t, 'Fee Groups'[Monthly Fee] )
+		formatString: \$#,0.00
+		displayFolder: 08 Scenario
+		lineageTag: 30aa02d0-ef9f-4229-a453-3ccbf9e68ff5
+
+	/// 1 when the scenario average fee lies inside the observed fee range (interpolation); 0 = extrapolation warning.
+	measure 'Scenario In Range' =
+			VAR _f = [Scenario Avg Fee]
+			RETURN
+			    IF ( NOT ISBLANK ( _f ), IF ( _f >= [Observed Fee Min] && _f <= [Observed Fee Max], 1, 0 ) )
+		formatString: 0
+		displayFolder: 08 Scenario
+		lineageTag: 0c5cc59f-045b-4980-b6e5-3aeb68341499
+
+	/// Data currency statement for page footers.
+	measure 'Data As Of' = "Subscribers to " & FORMAT ( [Last Start Date], "d mmm yyyy" ) & "  |  Orders to " & FORMAT ( [Last Order Date], "d mmm yyyy" )
+		displayFolder: 01 Narrative
+		lineageTag: c2c9336c-84b9-46b7-b0ca-914ec84d81a3
+
+	/// Headline: busiest day of week for subscriber starts in the selection.
+	measure 'Headline Demand' =
+			VAR _t = FILTER ( ADDCOLUMNS ( ALLSELECTED ( 'Calendar'[DOW] ), "@i", [DOW Index] ), NOT ISBLANK ( [@i] ) && NOT ISBLANK ( 'Calendar'[DOW] ) )
+			VAR _top = TOPN ( 1, _t, [@i], DESC )
+			VAR _low = TOPN ( 1, _t, [@i], ASC )
+			RETURN
+			    IF (
+			        COUNTROWS ( _t ) > 1,
+			        "Starts peak on " & MAXX ( _top, 'Calendar'[DOW] ) & " at " & FORMAT ( MAXX ( _top, [@i] ), "0.00" ) & "x an average day and dip on " & MAXX ( _low, 'Calendar'[DOW] ) & " at " & FORMAT ( MAXX ( _low, [@i] ), "0.00" ) & "x."
+			    )
+		displayFolder: 01 Narrative
+		lineageTag: 1380e63b-ab0b-4976-8315-5bcc051bb484
+
+	/// Headline: strength verdict for the selected census relationship.
+	measure 'Headline Relationship' =
+			VAR _r2 = [Fit R²]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _r2 ),
+			        [Title Relationship] & ": R² " & FORMAT ( _r2, "0.000" ) & " across " & FORMAT ( [Fit n], "#,0" ) & " zips — "
+			            & SWITCH ( TRUE (), _r2 >= 0.3, "a strong straight-line relationship.", _r2 >= 0.1, "a moderate relationship; check the shape before acting.", "no useful straight line; do not use it to target." )
+			    )
+		displayFolder: 01 Narrative
+		lineageTag: 3913b694-0261-4b85-aec3-5919b01e06a8
+
+	/// Headline: how much of zip-level penetration education and income explain.
+	measure 'Headline Penetration' = "Education explains " & FORMAT ( [Pen R² Education], "0%" ) & " and income " & FORMAT ( [Pen R² Income], "0%" ) & " of zip-level order penetration; public assistance only " & FORMAT ( [Pen R² Public Assistance], "0%" ) & "."
+		displayFolder: 01 Narrative
+		lineageTag: b1ce3ee3-3f4b-4be8-bdf4-dacddd959b80
+
+	/// Headline: price-volume relationship for $20 books.
+	measure 'Headline Price' = "For $20 books, each $1 lower average price is associated with " & FORMAT ( - [Book $20 Price Slope], "0.0" ) & " more units a month (R² " & FORMAT ( [Book $20 Price R²], "0.00" ) & ", elasticity " & FORMAT ( [Book $20 Elasticity], "0.00" ) & ") — a weak signal."
+		displayFolder: 01 Narrative
+		lineageTag: 53c4a63f-756e-497d-85fa-831f6650056e
+
+	/// Headline: weighted fee effect on first-year stops and the weighting lesson.
+	measure 'Headline Fee' = "Each extra $10 of monthly fee is associated with " & FORMAT ( [WLS Fee Slope] * 1000, "0.0" ) & " points higher first-year stop rate (weighted R² " & FORMAT ( [WLS Fee R²], "0.00" ) & " vs " & FORMAT ( [OLS Fee R²], "0.000" ) & " unweighted)."
+		displayFolder: 01 Narrative
+		lineageTag: c01c10d7-68a1-4988-a57f-efdf28719382
+
+	/// Headline for the fee scenario planner, including the extrapolation warning.
+	measure 'Headline Scenario' =
+			VAR _d = [Fee Change Value]
+			RETURN
+			    IF (
+			        _d = 0,
+			        "Select a fee change to see its expected effect on first-year stops and fee revenue.",
+			        "A " & FORMAT ( _d, "+$0;-$0" ) & " fee change implies " & FORMAT ( [Scenario Extra Stops], "+#,0;-#,0" ) & " first-year stops and an indicative net fee revenue change of " & FORMAT ( [Scenario Net Fee Revenue Change], "+$#,0;-$#,0" ) & " a year."
+			            & IF ( [Scenario In Range] = 0, " WARNING: outside the observed fee range.", "" )
+			    )
+		displayFolder: 01 Narrative
+		lineageTag: 81431551-54a4-4ed8-9679-1f6bb0833dc7
+
+	/// Indicative annual change in fee revenue from retained cohort subscribers: 12 × [retained × (fee + change) − retained at baseline × fee]. Ignores partial-year revenue from stoppers; interpolation only.
+	measure 'Scenario Net Fee Revenue Change' =
+			VAR _n = [Cohort Subscribers]
+			VAR _f = [Avg Cohort Fee]
+			VAR _d = [Fee Change Value]
+			VAR _p0 = [Expected Stop Rate (WLS)]
+			VAR _p1 = [Scenario Stop Rate]
+			RETURN
+			    IF ( NOT ISBLANK ( _p1 ), 12 * ( _n * ( 1 - _p1 ) * ( _f + _d ) - _n * ( 1 - _p0 ) * _f ) )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: 08 Scenario
+		lineageTag: f5759d88-db61-4686-8982-79320620417c
+
+	/// All-time orders expected from each zip's census profile (Python, notebook 05: Poisson model with household offset), summed over scored zips in context.
+	measure 'Zip Expected Orders (Model)' = SUM ( 'Zip Analytics'[Expected Orders] )
+		formatString: #,0
+		displayFolder: 10 Python Results
+		lineageTag: b3aaebea-6348-4738-8aef-94302f7909cb
+
+	/// All-time orders in the scored zips in context (comparable to Zip Expected Orders).
+	measure 'Zip Actual Orders (Scored)' = CALCULATE ( SUM ( ZipCensus[Orders (All Time)] ), KEEPFILTERS ( 'Zip Analytics'[Scored] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 10 Python Results
+		lineageTag: c904035d-5bed-42f6-b859-145cd23c2430
+
+	/// Sum over zips of max(0, expected - actual orders): the addressable order gap (Python model).
+	measure 'Zip Potential Orders (Model)' = SUM ( 'Zip Analytics'[Potential Orders] )
+		formatString: #,0
+		displayFolder: 10 Python Results
+		lineageTag: 9f36929e-fd0b-4a04-979a-12c737e85a58
+
+	/// Actual all-time orders as a share of model-expected orders in the scored zips in context.
+	measure 'Zip Actual vs Expected' = DIVIDE ( [Zip Actual Orders (Scored)], [Zip Expected Orders (Model)] )
+		formatString: 0%
+		displayFolder: 10 Python Results
+		lineageTag: e2b25d66-9b4f-4ff5-a084-e01b7dbc515f
+
+	/// Zips in the High-potential tier (top 10% of scored zips by potential orders).
+	measure 'High-Potential Zips' = CALCULATE ( COUNTROWS ( 'Zip Analytics' ), KEEPFILTERS ( 'Zip Analytics'[Tier] = "High potential" ) )
+		formatString: #,0
+		displayFolder: 10 Python Results
+		lineageTag: 46a93bd9-1f5a-43fd-a3d8-c7dc6eefa1f8
+
+	/// Share of the potential orders in context that sits in High-potential zips.
+	measure 'High-Potential Share of Gap' =
+			DIVIDE (
+			    CALCULATE ( [Zip Potential Orders (Model)], KEEPFILTERS ( 'Zip Analytics'[Tier] = "High potential" ) ),
+			    CALCULATE ( [Zip Potential Orders (Model)], REMOVEFILTERS ( 'Zip Analytics'[Tier], 'Zip Analytics'[Tier Sort] ) )
+			)
+		formatString: 0%
+		displayFolder: 10 Python Results
+		lineageTag: df072aa1-c5fe-41c0-89c1-2c3036b88a78
+
+	/// Potential orders in context as a share of all potential orders (ignores state, zip and tier filters).
+	measure 'Share of National Gap' = DIVIDE ( [Zip Potential Orders (Model)], CALCULATE ( [Zip Potential Orders (Model)], REMOVEFILTERS ( ZipCensus ), REMOVEFILTERS ( 'Zip Analytics' ) ) )
+		formatString: 0.0%
+		displayFolder: 10 Python Results
+		lineageTag: d92e3cd8-c0e7-40e3-b290-ab23ed40c167
+
+	/// Empirical-Bayes first-year stop rate for a single fee (Python, notebook 07); blank above fee level.
+	measure 'EB Stop Rate' = IF ( HASONEVALUE ( 'Fee Analytics'[Monthly Fee] ), MAX ( 'Fee Analytics'[EB Stop Rate] ) )
+		formatString: 0.0%
+		displayFolder: 10 Python Results
+		lineageTag: 654ec74d-a7b1-4572-8d71-28858aa83333
+
+	/// Value of a notebook result (BF Results); filter the visual to one Result Set.
+	measure 'Result Value' = SUM ( 'BF Results'[Value] )
+		formatString: #,0.####
+		displayFolder: 10 Python Results
+		lineageTag: 139c93eb-6d92-4327-861d-6ba7ccf566b5
+
+	/// Numeric X position of a notebook result point (curves and scatter plots).
+	measure 'Result X' = SUM ( 'BF Results'[X Value] )
+		formatString: #,0.####
+		displayFolder: 10 Python Results
+		lineageTag: b49e1d03-87a4-43a6-b1f0-79eef0332dc1
+
+	/// Model coefficient, standardised beta or odds ratio (Model Coefficients); filter the visual to one model.
+	measure Coefficient = SUM ( 'Model Coefficients'[Estimate] )
+		formatString: #,0.0000
+		displayFolder: 10 Python Results
+		lineageTag: c4a893c4-fd27-4066-9549-9397fd4a5c07
+
+	/// Hypotheses whose verdict is Supported under the decision rules fixed in the plan.
+	measure 'Hypotheses Supported' = CALCULATE ( COUNTROWS ( 'BF Test Results' ), KEEPFILTERS ( 'BF Test Results'[Verdict] = "Supported" ) ) + 0
+		formatString: #,0
+		displayFolder: 10 Python Results
+		lineageTag: dcce84f9-7aab-4ea0-a822-622362102726
+
+	/// Hypotheses in the register (H1-H9).
+	measure 'Hypotheses Tested' = COUNTROWS ( 'BF Test Results' )
+		formatString: #,0
+		displayFolder: 10 Python Results
+		lineageTag: 17b8341d-a99b-49c7-96cb-fbed1be1bf3c
+
+	/// Conditional-format colour for a hypothesis verdict: teal Supported, orange Partly supported, red Rejected.
+	measure 'Colour Verdict' = SWITCH ( SELECTEDVALUE ( 'BF Test Results'[Verdict] ), "Supported", "#007C92", "Partly supported", "#E69F00", "Rejected", "#E60000" )
+		isHidden
+		displayFolder: 09 Helpers
+		lineageTag: 4bb5adf2-4528-4d7f-b072-dfcfd850b62d
+
+	/// Headline: verdict count across the hypothesis register.
+	measure 'Headline Hypotheses' =
+			VAR _n = [Hypotheses Tested]
+			VAR _s = [Hypotheses Supported]
+			VAR _p = CALCULATE ( COUNTROWS ( 'BF Test Results' ), KEEPFILTERS ( 'BF Test Results'[Verdict] = "Partly supported" ) ) + 0
+			VAR _r = CALCULATE ( COUNTROWS ( 'BF Test Results' ), KEEPFILTERS ( 'BF Test Results'[Verdict] = "Rejected" ) ) + 0
+			RETURN
+			    IF ( _n > 0, FORMAT ( _s, "0" ) & " of " & FORMAT ( _n, "0" ) & " hypotheses supported, " & FORMAT ( _p, "0" ) & " partly supported, " & FORMAT ( _r, "0" ) & " rejected under rules fixed before the analysis." )
+		displayFolder: 01 Narrative
+		lineageTag: def7184a-5f13-4db7-9822-aba27f249b4d
+
+	/// Headline: size and concentration of the order gap in the zips in context.
+	measure 'Headline Market Potential' =
+			VAR _gap = [Zip Potential Orders (Model)]
+			RETURN
+			    IF (
+			        _gap > 0,
+			        FORMAT ( [High-Potential Zips], "#,0" ) & " High-potential zips hold " & FORMAT ( [High-Potential Share of Gap], "0%" ) & " of a " & FORMAT ( _gap, "#,0" ) & "-order gap (" & FORMAT ( [Share of National Gap], "0%" ) & " of the national gap); zips in view order " & FORMAT ( [Zip Actual vs Expected], "0%" ) & " of what their profile predicts."
+			    )
+		displayFolder: 01 Narrative
+		lineageTag: e7a3ce78-daac-4b50-ac45-5b7935a68135
+
+	column Measures
+		isHidden
+		lineageTag: cffab7bc-0e4c-40ec-9127-0be329b8d881
+		isNameInferred
+		sourceColumn: [Measures]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Measures", BLANK () )
+

@@ -1,0 +1,69 @@
+/// Hypothesis register H1-H9: decision rule, evidence, verdict and caveat (notebooks 03-08).
+table 'BF Test Results'
+	lineageTag: baa9fb65-8b2b-47bd-8d5b-d6363fd4cfaa
+
+	column ID
+		dataType: string
+		lineageTag: e488792d-0508-4e89-866d-49ed16f23994
+		sourceColumn: ID
+		sortByColumn: 'Hypothesis Sort'
+
+	column Pillar
+		dataType: string
+		lineageTag: 719cab3d-5245-425f-af5a-d747b452d614
+		sourceColumn: Pillar
+
+	column Hypothesis
+		dataType: string
+		lineageTag: a0a663da-1e51-4247-a3c2-7aecb58b5a63
+		sourceColumn: Hypothesis
+
+	column 'Decision Rule'
+		dataType: string
+		lineageTag: 038691ea-a2c1-480c-824a-383d6d66571f
+		sourceColumn: Decision Rule
+
+	column Evidence
+		dataType: string
+		lineageTag: 298c9b07-7922-4a7d-8bcb-b5589bb957a1
+		sourceColumn: Evidence
+
+	column Verdict
+		dataType: string
+		lineageTag: 750b325f-edb5-46e7-aa77-3dce35f0a8ea
+		sourceColumn: Verdict
+		sortByColumn: 'Verdict Sort'
+
+	column Caveat
+		dataType: string
+		lineageTag: 6bc09ea9-03fe-48f6-8fea-7e40a2760768
+		sourceColumn: Caveat
+
+	column Notebook
+		dataType: string
+		lineageTag: 37ed2326-10a4-4413-8dd4-212f288d90c7
+		sourceColumn: Notebook
+
+	column 'Verdict Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 7b651a9a-308a-4581-a653-9e7edde9b36b
+		sourceColumn: Verdict Sort
+
+	column 'Hypothesis Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 13565f84-b78b-4e72-ab1c-c6ac71a06b8c
+		sourceColumn: Hypothesis Sort
+
+	partition 'BF Test Results' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(PythonOutputsFolder & "bf_test_results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"id", type text}, {"pillar", type text}, {"hypothesis", type text}, {"decision_rule", type text}, {"evidence", type text}, {"verdict", type text}, {"caveat", type text}, {"notebook", type text}, {"verdict_sort", Int64.Type}, {"hypothesis_sort", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"id", "ID"}, {"pillar", "Pillar"}, {"hypothesis", "Hypothesis"}, {"decision_rule", "Decision Rule"}, {"evidence", "Evidence"}, {"verdict", "Verdict"}, {"caveat", "Caveat"}, {"notebook", "Notebook"}, {"verdict_sort", "Verdict Sort"}, {"hypothesis_sort", "Hypothesis Sort"}})
+				in
+				    Renamed
+

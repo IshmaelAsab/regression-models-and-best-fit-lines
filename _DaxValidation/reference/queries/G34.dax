@@ -1,0 +1,15 @@
+// G34: High tier within California (both relationship directions at once)
+EVALUATE
+SUMMARIZECOLUMNS (
+    TREATAS ( { "CA" }, 'ZipCensus'[Stab] ),
+    TREATAS ( { "High potential" }, 'Zip Analytics'[Tier] ),
+    "Zip Expected Orders (Model)", [Zip Expected Orders (Model)],
+    "Zip Actual Orders (Scored)", [Zip Actual Orders (Scored)],
+    "Zip Potential Orders (Model)", [Zip Potential Orders (Model)],
+    "Zip Actual vs Expected", [Zip Actual vs Expected],
+    "High-Potential Zips", [High-Potential Zips],
+    "High-Potential Share of Gap", [High-Potential Share of Gap],
+    "Share of National Gap", [Share of National Gap],
+    "Headline Market Potential", [Headline Market Potential],
+    "Orders in Census Zips", [Orders in Census Zips]
+)

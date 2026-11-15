@@ -1,0 +1,17 @@
+// G16: Census X by Census Y, Minnesota
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Census X'[X Code],
+    'Census Y'[Y Code],
+    TREATAS ( { "MN" }, 'ZipCensus'[Stab] ),
+    "Fit n", [Fit n],
+    "Fit Slope", [Fit Slope],
+    "Fit Intercept", [Fit Intercept],
+    "Fit R²", [Fit R²],
+    "Fit Slope SE", [Fit Slope SE],
+    "Fit r", [Fit r],
+    "Fit Slope t", [Fit Slope t],
+    "Title Relationship", [Title Relationship],
+    "Headline Relationship", [Headline Relationship]
+)
+ORDER BY 'Census X'[X Code], 'Census Y'[Y Code]

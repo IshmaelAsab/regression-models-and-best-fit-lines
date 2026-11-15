@@ -1,0 +1,7 @@
+{
+    "[Colour Verdict]":  "String",
+    "[Hypotheses Tested]":  "Int64",
+    "[Headline Hypotheses]":  "String",
+    "BF Test Results[ID]":  "String",
+    "[Hypotheses Supported]":  "Int64"
+}

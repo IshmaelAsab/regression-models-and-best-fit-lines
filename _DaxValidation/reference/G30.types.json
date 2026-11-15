@@ -1,0 +1,6 @@
+{
+    "[First-Year Stop Rate]":  "Double",
+    "[EB Stop Rate]":  "Double",
+    "[Cohort Subscribers]":  "Int64",
+    "Fee Groups[Monthly Fee]":  "Double"
+}

@@ -1,0 +1,7 @@
+{
+    "Decile[Decile]":  "Int64",
+    "[Decile Months]":  "Int64",
+    "[Decile Actual Units]":  "Double",
+    "[Lift Top vs Bottom Decile]":  "Double",
+    "[Decile Expected Units]":  "Double"
+}

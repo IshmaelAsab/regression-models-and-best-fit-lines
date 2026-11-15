@@ -218,3 +218,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# doc generator dependencies
+_doc/build/node_modules/
+
+# local kernelspec and caches used by notebook runners
+_DaxValidation/.jupyter/
+__pycache__/
+_PythonNotebook/.jupyter/
+
+# documentation generators live in _doc/build (the generic build/ rule above would hide them)
+!_doc/build/
+_doc/build/node_modules/
+_doc/build/master_content.json
+_doc/build/decision_content.json
+
+# Power BI Desktop local files (rebuilt by Desktop)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# raw extracts: regenerate with _Data/run_extract.cmd (checksums stay in _Data/raw/_manifest.csv)
+_Data/raw/*.tsv
+
+# local safety copies taken before each phase
+_backup/
+_staging/validate.json

@@ -1,0 +1,8 @@
+// G33: Model coefficients by model and term
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Model Coefficients'[Model],
+    'Model Coefficients'[Term],
+    "Coefficient", [Coefficient]
+)
+ORDER BY 'Model Coefficients'[Model], 'Model Coefficients'[Term]

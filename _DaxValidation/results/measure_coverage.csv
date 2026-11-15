@@ -1,0 +1,115 @@
+measure,folder,cases,cells,passed,max_abs_diff,pass_rate
+Subscriber Starts,00 Base,10,343,343,0.0,1.0
+Active Subscribers,00 Base,3,106,106,0.0,1.0
+Subscriber Stops,00 Base,6,265,265,0.0,1.0
+Orders,00 Base,8,2276,2276,0.0,1.0
+Order Lines,00 Base,7,1386,1386,0.0,1.0
+Units Sold,00 Base,7,1386,1386,0.0,1.0
+Revenue,00 Base,6,1339,1339,0.0,1.0
+Avg Unit Price,00 Base,7,1386,1386,0.0,1.0
+Households,00 Base,5,1046,1046,0.0,1.0
+Zips,00 Base,4,161,161,0.0,1.0
+First Start Date,00 Base,2,103,103,,1.0
+Last Start Date,00 Base,2,103,103,,1.0
+Last Order Date,00 Base,2,103,103,,1.0
+Starts 7D MA,02 Demand Rhythm,5,262,262,0.0,1.0
+Starts 28D MA,02 Demand Rhythm,5,262,262,0.0,1.0
+Start Days,02 Demand Rhythm,7,277,277,0.0,1.0
+Avg Starts per Day,02 Demand Rhythm,6,233,233,0.0,1.0
+DOW Index,02 Demand Rhythm,5,142,142,0.0,1.0
+Starts vs 7D MA %,02 Demand Rhythm,5,262,262,0.0,1.0
+Census X Value,09 Helpers,2,886,886,0.0,1.0
+Census Y Value,09 Helpers,2,886,886,0.0,1.0
+Fit n,03 Relationship Engine,6,1282,1282,0.0,1.0
+Fit Slope,03 Relationship Engine,5,1276,1276,2.2584572434425354e-08,1.0
+Fit Intercept,03 Relationship Engine,5,1276,1276,2.0081643015146255e-08,1.0
+Fit R²,03 Relationship Engine,5,1276,1276,4.7684078907650473e-14,1.0
+Fit Slope SE,03 Relationship Engine,5,1276,1276,3.055902197957039e-10,1.0
+Fit r,03 Relationship Engine,5,1276,1276,3.319566843629218e-14,1.0
+Fit Slope t,03 Relationship Engine,5,1276,1276,1.5432988220709376e-11,1.0
+Fitted Y,03 Relationship Engine,2,886,886,2.0816681711721685e-17,1.0
+Residual Y,03 Relationship Engine,2,886,886,2.7755575615628914e-17,1.0
+Title Relationship,09 Helpers,5,1276,1276,,1.0
+Orders in Census Zips,04 Penetration,7,122,122,0.0,1.0
+Penetration,04 Penetration,6,996,996,0.0,1.0
+"Orders per 1,000 HH",04 Penetration,4,105,105,0.0,1.0
+Pen Model Zips,04 Penetration,4,105,105,0.0,1.0
+Pen Fit Slope,04 Penetration,4,105,105,9.71445146547012e-16,1.0
+Pen Fit Intercept,04 Penetration,4,105,105,2.7582103268031233e-16,1.0
+Pen Fit R²,04 Penetration,5,111,111,4.6629367034256575e-15,1.0
+Pen R² Income,04 Penetration,4,105,105,3.1086244689504383e-15,1.0
+Pen R² Education,04 Penetration,4,105,105,7.216449660063518e-16,1.0
+Pen R² Public Assistance,04 Penetration,4,105,105,3.8163916471489756e-16,1.0
+Expected Orders,04 Penetration,5,990,990,1.4028046280145645e-08,1.0
+Model Orders,04 Penetration,5,990,990,0.0,1.0
+Orders Residual,04 Penetration,5,990,990,1.4028046280145645e-08,1.0
+Potential Orders,04 Penetration,5,990,990,9.167706593871117e-09,1.0
+Colour Orders Residual,09 Helpers,5,990,990,,1.0
+Price Months,05 Price & Volume,4,1270,1270,0.0,1.0
+Price Slope,05 Price & Volume,4,1270,1270,5.684341886080802e-14,1.0
+Price Intercept,05 Price & Volume,4,1270,1270,9.094947017729282e-13,1.0
+Price R²,05 Price & Volume,4,1270,1270,9.992007221626409e-16,1.0
+Price Slope SE,05 Price & Volume,4,1270,1270,2.842170943040401e-14,1.0
+Price Elasticity,05 Price & Volume,4,1270,1270,1.2434497875801753e-14,1.0
+Expected Units,05 Price & Volume,4,1270,1270,2.9103830456733704e-10,1.0
+Units Residual,05 Price & Volume,4,1270,1270,2.9103830456733704e-10,1.0
+Book $20 Price Slope,05 Price & Volume,4,1270,1270,8.881784197001252e-16,1.0
+Book $20 Price R²,05 Price & Volume,4,1270,1270,1.249000902703301e-16,1.0
+Book $20 Elasticity,05 Price & Volume,4,1270,1270,2.220446049250313e-16,1.0
+Price RMSE,07 Model Quality,4,1270,1270,9.094947017729282e-13,1.0
+Price MAE,07 Model Quality,4,1270,1270,2.5579538487363607e-13,1.0
+Price MAPE,07 Model Quality,4,1270,1270,1.4210854715202004e-14,1.0
+Cohort Subscribers,06 Fee & Retention,9,282,282,0.0,1.0
+First-Year Stops,06 Fee & Retention,6,220,220,0.0,1.0
+First-Year Stop Rate,06 Fee & Retention,9,282,282,0.0,1.0
+Stop Rate Wilson Low,06 Fee & Retention,6,220,220,0.0,1.0
+Stop Rate Wilson High,06 Fee & Retention,6,220,220,0.0,1.0
+Fee Groups with Subscribers,06 Fee & Retention,6,123,123,0.0,1.0
+OLS Fee Slope,06 Fee & Retention,5,118,118,5.204170427930421e-18,1.0
+OLS Fee Intercept,06 Fee & Retention,5,118,118,1.1102230246251565e-16,1.0
+OLS Fee R²,06 Fee & Retention,5,118,118,6.245004513516506e-16,1.0
+WLS Fee Slope,06 Fee & Retention,6,123,123,0.0,1.0
+WLS Fee Intercept,06 Fee & Retention,5,118,118,0.0,1.0
+WLS Fee R²,06 Fee & Retention,6,123,123,2.3592239273284576e-16,1.0
+Stop Rate per $10 Fee,06 Fee & Retention,5,118,118,0.0,1.0
+Expected Stop Rate (WLS),06 Fee & Retention,5,118,118,5.551115123125783e-17,1.0
+Expected Stop Rate (OLS),06 Fee & Retention,5,118,118,2.7755575615628914e-16,1.0
+Fee Residual,06 Fee & Retention,5,118,118,5.551115123125783e-17,1.0
+Avg Cohort Fee,06 Fee & Retention,5,118,118,0.0,1.0
+Small Fee Group Flag,06 Fee & Retention,5,118,118,0.0,1.0
+Decile Months,07 Model Quality,3,81,81,0.0,1.0
+Decile Actual Units,07 Model Quality,3,81,81,0.0,1.0
+Decile Expected Units,07 Model Quality,3,81,81,1.3642420526593924e-12,1.0
+Lift Top vs Bottom Decile,07 Model Quality,3,81,81,0.0,1.0
+Fee Change Value,08 Scenario,4,86,86,0.0,1.0
+Scenario Avg Fee,08 Scenario,4,86,86,0.0,1.0
+Scenario Stop Rate,08 Scenario,4,86,86,1.1102230246251565e-16,1.0
+Scenario Extra Stops,08 Scenario,4,86,86,0.0,1.0
+Scenario Revenue at Risk,08 Scenario,4,86,86,0.0,1.0
+Observed Fee Min,08 Scenario,4,86,86,0.0,1.0
+Observed Fee Max,08 Scenario,4,86,86,0.0,1.0
+Scenario In Range,08 Scenario,4,86,86,0.0,1.0
+Data As Of,01 Narrative,2,103,103,,1.0
+Headline Demand,01 Narrative,4,118,118,,1.0
+Headline Relationship,01 Narrative,5,1276,1276,,1.0
+Headline Penetration,01 Narrative,4,105,105,,1.0
+Headline Price,01 Narrative,4,1270,1270,,1.0
+Headline Fee,01 Narrative,5,118,118,,1.0
+Headline Scenario,01 Narrative,4,86,86,,1.0
+Scenario Net Fee Revenue Change,08 Scenario,4,86,86,3.5762786865234375e-07,1.0
+Zip Expected Orders (Model),10 Python Results,4,59,59,8.731149137020111e-11,1.0
+Zip Actual Orders (Scored),10 Python Results,4,59,59,0.0,1.0
+Zip Potential Orders (Model),10 Python Results,4,59,59,1.673470251262188e-10,1.0
+Zip Actual vs Expected,10 Python Results,4,59,59,1.7763568394002505e-15,1.0
+High-Potential Zips,10 Python Results,4,59,59,0.0,1.0
+High-Potential Share of Gap,10 Python Results,4,59,59,3.885780586188048e-15,1.0
+Share of National Gap,10 Python Results,4,59,59,6.106226635438361e-16,1.0
+EB Stop Rate,10 Python Results,3,39,39,0.0,1.0
+Result Value,10 Python Results,2,1197,1197,1.7881393432617188e-07,1.0
+Result X,10 Python Results,2,1197,1197,2.3283064365386963e-10,1.0
+Coefficient,10 Python Results,2,31,31,3.552713678800501e-15,1.0
+Hypotheses Supported,10 Python Results,2,10,10,0.0,1.0
+Hypotheses Tested,10 Python Results,2,10,10,0.0,1.0
+Colour Verdict,09 Helpers,2,10,10,,1.0
+Headline Hypotheses,01 Narrative,2,10,10,,1.0
+Headline Market Potential,01 Narrative,4,59,59,,1.0

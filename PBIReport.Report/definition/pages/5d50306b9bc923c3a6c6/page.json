@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5d50306b9bc923c3a6c6",
+  "displayName": "Penetration Drivers",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

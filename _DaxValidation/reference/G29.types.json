@@ -1,0 +1,9 @@
+{
+    "[EB Stop Rate]":  "Double",
+    "[Fee Groups with Subscribers]":  "Int64",
+    "Fee Analytics[Fee Band]":  "String",
+    "[First-Year Stop Rate]":  "Double",
+    "[WLS Fee R²]":  "Double",
+    "[WLS Fee Slope]":  "Double",
+    "[Cohort Subscribers]":  "Int64"
+}

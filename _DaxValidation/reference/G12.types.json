@@ -1,0 +1,13 @@
+{
+    "[Scenario Net Fee Revenue Change]":  "Double",
+    "[Observed Fee Min]":  "Double",
+    "[Scenario Extra Stops]":  "Double",
+    "[Observed Fee Max]":  "Double",
+    "[Headline Scenario]":  "String",
+    "Fee Change[Fee Change]":  "Int64",
+    "[Fee Change Value]":  "Int64",
+    "[Scenario Stop Rate]":  "Double",
+    "[Scenario Revenue at Risk]":  "Double",
+    "[Scenario Avg Fee]":  "Double",
+    "[Scenario In Range]":  "Int64"
+}

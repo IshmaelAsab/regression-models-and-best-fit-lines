@@ -1,0 +1,12 @@
+id,classification,finding,action,status
+R1,Python engine,"Blank-member rows (BLANK Year, Stab, Gender groups) did not align: BLANK was converted to NaN",Treat NaN as BLANK in comparisons; blank members built per dimension,Fixed
+R2,Python engine,Customers[Gender] empty strings were read as BLANK,"Pipeline keeps empty text as """" (Power BI shows a separate """" group)",Fixed
+R3,Python pipeline,Extract writes 0.5 as '.5000',Fixed Decimal parser accepts a missing leading digit,Fixed
+R4,Python engine,Expected Units differed by 0.00066 at grand total,DAX types double × currency as currency (4 dp); b1 × [@x] rounded per month (probe-verified),Fixed
+R5,Python engine,"Constant-price slices (FREEBIE, BOOK $148) returned NaN in Python","Replicate LINESTX: slope 0, intercept mean, R² 0, SE 0",Fixed
+R6,Tolerance,"Units Residual (≈ −0.00066) is a difference of two values near 435,384",Difference measures judged relative to their larger operand (cancellation),Documented
+R7,Python engine,First/Last Start Date recomputed on every call (194s for one grain),Filter-independent measures cached as constants,Fixed
+D1,DAX logic (approved 14 Nov 2026),"Price Slope / R² / Elasticity returned 0 when price never varies (FREEBIE at $0, BOOK at $148), which reads as 'price has no effect'","Price Slope, Intercept, R², SE and Elasticity now BLANK unless >= 3 months and the average price varies; dependants (Expected Units, errors, deciles) blank too; Python engine mirrored; references regenerated",Applied
+R8,Python engine (Phase 4),Tier and fee-band rows refitted the national lines in Python but not in Power BI,1:1 relationships put each table in the other's expanded table: ALLSELECTED / REMOVEFILTERS on ZipCensus or Fee Groups also clear Zip Analytics / Fee Analytics,Fixed
+R9,Python engine (Phase 4),Power BI showed a BLANK Zip Analytics[Tier] row,The ZipCensus blank member (orders without a census zip) is shared through the 1:1 relationship,Fixed
+D2,DAX performance (note),All 169 census X×Y combinations nationally take 260s in one query; one combination (a report visual) ≈ 1.5s,No change needed for the report; revisit if a grid visual is designed,Noted

@@ -1,0 +1,12 @@
+// G23: By decile, BOOK at $20
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Decile'[Decile],
+    TREATAS ( { "BOOK" }, 'Products'[GroupName] ),
+    TREATAS ( { 20 }, 'Products'[FullPrice] ),
+    "Decile Months", [Decile Months],
+    "Decile Actual Units", [Decile Actual Units],
+    "Decile Expected Units", [Decile Expected Units],
+    "Lift Top vs Bottom Decile", [Lift Top vs Bottom Decile]
+)
+ORDER BY 'Decile'[Decile]

@@ -1,0 +1,24 @@
+// G19: Penetration by Census X and state (NY, CA, TX)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Census X'[X Code],
+    'ZipCensus'[Stab],
+    TREATAS ( { "NY", "CA", "TX" }, 'ZipCensus'[Stab] ),
+    "Orders in Census Zips", [Orders in Census Zips],
+    "Penetration", [Penetration],
+    "Orders per 1,000 HH", [Orders per 1,000 HH],
+    "Pen Model Zips", [Pen Model Zips],
+    "Pen Fit Slope", [Pen Fit Slope],
+    "Pen Fit Intercept", [Pen Fit Intercept],
+    "Pen Fit R²", [Pen Fit R²],
+    "Pen R² Income", [Pen R² Income],
+    "Pen R² Education", [Pen R² Education],
+    "Pen R² Public Assistance", [Pen R² Public Assistance],
+    "Expected Orders", [Expected Orders],
+    "Model Orders", [Model Orders],
+    "Orders Residual", [Orders Residual],
+    "Potential Orders", [Potential Orders],
+    "Colour Orders Residual", [Colour Orders Residual],
+    "Headline Penetration", [Headline Penetration]
+)
+ORDER BY 'Census X'[X Code], 'ZipCensus'[Stab]

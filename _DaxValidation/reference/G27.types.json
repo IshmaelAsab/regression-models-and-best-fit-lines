@@ -1,0 +1,17 @@
+{
+    "Zip Analytics[Tier]":  "String",
+    "[High-Potential Zips]":  "Int64",
+    "[Zip Actual Orders (Scored)]":  "Int64",
+    "[Pen Fit R²]":  "Double",
+    "[Penetration]":  "Double",
+    "[Households]":  "Int64",
+    "[High-Potential Share of Gap]":  "Double",
+    "[Headline Market Potential]":  "String",
+    "[Zips]":  "Int64",
+    "[Zip Potential Orders (Model)]":  "Double",
+    "[Fit n]":  "Int64",
+    "[Orders in Census Zips]":  "Int64",
+    "[Zip Actual vs Expected]":  "Double",
+    "[Share of National Gap]":  "Double",
+    "[Zip Expected Orders (Model)]":  "Double"
+}

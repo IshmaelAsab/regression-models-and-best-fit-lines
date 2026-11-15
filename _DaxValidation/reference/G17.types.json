@@ -1,0 +1,13 @@
+{
+    "[Title Relationship]":  "String",
+    "Census X[X Code]":  "String",
+    "[Headline Relationship]":  "String",
+    "Census Y[Y Code]":  "String",
+    "[Fit R²]":  "Double",
+    "[Fit Slope t]":  "Double",
+    "[Fit Slope SE]":  "Double",
+    "[Fit Intercept]":  "Double",
+    "[Fit r]":  "Double",
+    "[Fit Slope]":  "Double",
+    "[Fit n]":  "Int64"
+}

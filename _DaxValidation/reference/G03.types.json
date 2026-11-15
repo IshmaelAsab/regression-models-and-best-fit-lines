@@ -1,0 +1,14 @@
+{
+    "[First-Year Stop Rate]":  "Double",
+    "[Subscriber Starts]":  "Int64",
+    "[Subscriber Stops]":  "Int64",
+    "[Starts vs 7D MA %]":  "Double",
+    "[Starts 28D MA]":  "Double",
+    "Calendar[Month]":  "Int64",
+    "[DOW Index]":  "Double",
+    "[Avg Starts per Day]":  "Double",
+    "[Starts 7D MA]":  "Double",
+    "[Start Days]":  "Int64",
+    "[Cohort Subscribers]":  "Int64",
+    "Calendar[Year]":  "Int64"
+}

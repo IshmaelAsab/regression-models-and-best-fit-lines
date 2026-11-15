@@ -1,0 +1,9 @@
+// G30: By monthly fee: empirical-Bayes rate
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Fee Groups'[Monthly Fee],
+    "EB Stop Rate", [EB Stop Rate],
+    "First-Year Stop Rate", [First-Year Stop Rate],
+    "Cohort Subscribers", [Cohort Subscribers]
+)
+ORDER BY 'Fee Groups'[Monthly Fee]

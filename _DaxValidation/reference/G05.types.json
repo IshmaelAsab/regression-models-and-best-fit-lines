@@ -1,0 +1,9 @@
+{
+    "[Subscriber Starts]":  "Int64",
+    "[Subscriber Stops]":  "Int64",
+    "[Starts vs 7D MA %]":  "Double",
+    "[Starts 28D MA]":  "Double",
+    "Calendar[Date]":  "DateTime",
+    "[Starts 7D MA]":  "Double",
+    "[Start Days]":  "Int64"
+}

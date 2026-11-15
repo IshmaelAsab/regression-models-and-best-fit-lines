@@ -1,0 +1,27 @@
+/// Disconnected selector for the Y (outcome) census variable in the relationship engine.
+table 'Census Y'
+	lineageTag: f591246d-5036-404c-a3b5-f7db95ab9a36
+
+	/// Census variable used as Y (outcome).
+	column 'Y Variable'
+		lineageTag: 53d64fc2-a7d6-4dc3-9592-fc3215ecbaa1
+		isNameInferred
+		sourceColumn: [Y Variable]
+		sortByColumn: 'Y Sort'
+
+	column 'Y Code'
+		isHidden
+		lineageTag: 64416191-0450-449a-89ae-15505f9ad966
+		isNameInferred
+		sourceColumn: [Y Code]
+
+	column 'Y Sort'
+		isHidden
+		lineageTag: 82f9f98d-ec57-4560-ae3e-cd11ac829e0b
+		isNameInferred
+		sourceColumn: [Y Sort]
+
+	partition 'Census Y' = calculated
+		mode: import
+		source = DATATABLE ( "Y Variable", STRING, "Y Code", STRING, "Y Sort", INTEGER, { { "% Bachelor's or more", "pctBachelorsormore", 1 }, { "% HH on public assistance", "pctNumHHPubAssist", 2 }, { "Median HH income", "MedianHHInc", 3 }, { "Per-capita income", "PCI", 4 }, { "% Below poverty line", "pctPoor", 5 }, { "% Unemployed", "pctUnemployedCLF", 6 }, { "% Owner occupied", "pctOwnerOcc", 7 }, { "Median home value", "MedianHValue", 8 }, { "% High school or more", "pctHighSchoolOrMore", 9 }, { "% HH with children", "pctHHsWithKids", 10 }, { "Average HH size", "AvgHHSize", 11 }, { "% Working at home", "pctWorkAtHome", 12 }, { "Median age", "MedianAge", 13 } } )
+

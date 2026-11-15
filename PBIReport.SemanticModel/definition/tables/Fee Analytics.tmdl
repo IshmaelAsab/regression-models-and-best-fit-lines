@@ -1,0 +1,59 @@
+/// Python fee-group results (notebook 07): empirical-Bayes first-year stop rate, CP9 replication rate, fee band and dense-band flag. 1:1 with Fee Groups.
+table 'Fee Analytics'
+	lineageTag: cdea5351-6d64-4c35-b32f-4f1417c9f0a7
+
+	column 'Monthly Fee'
+		dataType: double
+		isHidden
+		lineageTag: a07cf22b-be76-4999-9180-0eb4e89a13c8
+		summarizeBy: none
+		sourceColumn: Monthly Fee
+
+	/// Empirical-Bayes first-year stop rate: small fee groups shrunk towards the pooled 27.2% (prior strength 28.7).
+	column 'EB Stop Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ceecb464-9048-4b81-971f-6cfe3765c694
+		summarizeBy: none
+		sourceColumn: EB Stop Rate
+
+	/// First-year stop rate with the CP9 definition (tenure < 364, no stop-type test); replication only.
+	column 'Stop Rate CP9'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b54d5fa0-d257-47d9-a1c9-3db2b22afe3c
+		summarizeBy: none
+		sourceColumn: Stop Rate CP9
+
+	/// Initial fee band used by the survival analysis.
+	column 'Fee Band'
+		dataType: string
+		lineageTag: b57cdd4f-b2ae-4871-bc3f-093be7ee29b1
+		sourceColumn: Fee Band
+		sortByColumn: 'Fee Band Sort'
+
+	column 'In Dense Band'
+		dataType: boolean
+		lineageTag: dcdc3056-328e-472a-88c1-0ac8e32e6c3d
+		sourceColumn: In Dense Band
+
+	column 'Fee Band Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 974174ea-ee3d-44fb-9a1c-a730f07c6152
+		sourceColumn: Fee Band Sort
+
+	partition 'Fee Analytics' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(PythonOutputsFolder & "fee_analytics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"monthly_fee", "eb_rate", "first_year_stop_rate_cp9", "fee_band", "in_dense_band"}),
+				    Blanks = Table.TransformColumns(Kept, List.Transform(Table.ColumnNames(Kept), (c) => {c, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"monthly_fee", type number}, {"eb_rate", type number}, {"first_year_stop_rate_cp9", type number}, {"fee_band", type text}, {"in_dense_band", type logical}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"monthly_fee", "Monthly Fee"}, {"eb_rate", "EB Stop Rate"}, {"first_year_stop_rate_cp9", "Stop Rate CP9"}, {"fee_band", "Fee Band"}, {"in_dense_band", "In Dense Band"}}),
+				    BandSort = Table.AddColumn(Renamed, "Fee Band Sort", each List.PositionOf({"Up to $25", "$26-$35", "$36-$45", "$46-$60", "Over $60"}, [Fee Band]) + 1, Int64.Type)
+				in
+				    BandSort
+

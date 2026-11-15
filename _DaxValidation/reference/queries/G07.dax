@@ -1,0 +1,11 @@
+// G07: By day of week, all years
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Calendar'[DOW],
+    "Subscriber Starts", [Subscriber Starts],
+    "Start Days", [Start Days],
+    "Avg Starts per Day", [Avg Starts per Day],
+    "DOW Index", [DOW Index],
+    "Headline Demand", [Headline Demand]
+)
+ORDER BY 'Calendar'[DOW]

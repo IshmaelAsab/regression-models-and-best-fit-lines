@@ -1,0 +1,9 @@
+{
+    "[Revenue]":  "Decimal",
+    "Campaigns[Channel]":  "String",
+    "[Avg Unit Price]":  "Decimal",
+    "[Orders in Census Zips]":  "Int64",
+    "[Units Sold]":  "Int64",
+    "[Orders]":  "Int64",
+    "[Order Lines]":  "Int64"
+}

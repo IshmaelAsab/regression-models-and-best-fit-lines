@@ -1,0 +1,32 @@
+// G02: By calendar year
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Calendar'[Year],
+    "Subscriber Starts", [Subscriber Starts],
+    "Active Subscribers", [Active Subscribers],
+    "Subscriber Stops", [Subscriber Stops],
+    "Orders", [Orders],
+    "Order Lines", [Order Lines],
+    "Units Sold", [Units Sold],
+    "Revenue", [Revenue],
+    "Avg Unit Price", [Avg Unit Price],
+    "Households", [Households],
+    "Zips", [Zips],
+    "First Start Date", [First Start Date],
+    "Last Start Date", [Last Start Date],
+    "Last Order Date", [Last Order Date],
+    "Starts 7D MA", [Starts 7D MA],
+    "Starts 28D MA", [Starts 28D MA],
+    "Start Days", [Start Days],
+    "Avg Starts per Day", [Avg Starts per Day],
+    "DOW Index", [DOW Index],
+    "Starts vs 7D MA %", [Starts vs 7D MA %],
+    "Cohort Subscribers", [Cohort Subscribers],
+    "First-Year Stops", [First-Year Stops],
+    "First-Year Stop Rate", [First-Year Stop Rate],
+    "Stop Rate Wilson Low", [Stop Rate Wilson Low],
+    "Stop Rate Wilson High", [Stop Rate Wilson High],
+    "Data As Of", [Data As Of],
+    "Headline Demand", [Headline Demand]
+)
+ORDER BY 'Calendar'[Year]

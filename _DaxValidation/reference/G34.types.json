@@ -1,0 +1,11 @@
+{
+    "[Orders in Census Zips]":  "Int64",
+    "[High-Potential Zips]":  "Int64",
+    "[Headline Market Potential]":  "String",
+    "[Share of National Gap]":  "Double",
+    "[Zip Actual Orders (Scored)]":  "Int64",
+    "[Zip Expected Orders (Model)]":  "Double",
+    "[Zip Actual vs Expected]":  "Double",
+    "[Zip Potential Orders (Model)]":  "Double",
+    "[High-Potential Share of Gap]":  "Double"
+}

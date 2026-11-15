@@ -1,0 +1,31 @@
+model,term,estimate,ci_low,ci_high,se,p_value,rate_ratio
+Penetration standardised (three predictors),MedianHHInc,0.2902133117,0.2660696867,0.3143569367,,1.449046859e-119,
+Penetration standardised (three predictors),pctBachelorsormore,0.3563314593,0.3325617021,0.3801012165,,3.032364231e-182,
+Penetration standardised (three predictors),pctNumHHPubAssist,0.1024892314,0.0840181429,0.12096032,,2.112933551e-27,
+Penetration standardised (income + education),MedianHHInc,0.2582266604,0.2346465751,0.2818067457,,5.223635907e-100,
+Penetration standardised (income + education),pctBachelorsormore,0.3346140764,0.311033991,0.3581941617,,3.468944377e-164,
+Penetration Poisson scoring (all-zip),const,-9.756411963,,,0.3192194481,3.760161777e-205,5.792207631e-05
+Penetration Poisson scoring (all-zip),pctBachelorsormore,5.520612984,,,0.1195656229,0,249.7881064
+Penetration Poisson scoring (all-zip),pctNumHHPubAssist,1.290664557,,,0.7354046071,0.07925245306,3.635201553
+Penetration Poisson scoring (all-zip),MedianHHInc,0.02103966093,,,0.008087370389,0.009280479071,1.021262555
+Penetration Poisson scoring (all-zip),PCI,0.06920303372,,,0.009437670385,2.256635392e-13,1.071653769
+Penetration Poisson scoring (all-zip),pctPoor,0.3109504319,,,0.2242880172,0.1656281643,1.364721573
+Penetration Poisson scoring (all-zip),pctUnemployedCLF,2.37755396,,,0.4022834059,3.418031117e-09,10.77850593
+Penetration Poisson scoring (all-zip),pctOwnerOcc,-0.7722231617,,,0.1054020641,2.363258128e-13,0.4619848587
+Penetration Poisson scoring (all-zip),MedianHValue,0.1142391204,,,0.006650139911,3.850384678e-66,1.121020152
+Penetration Poisson scoring (all-zip),pctHighSchoolOrMore,-2.276147899,,,0.2549635464,4.363493844e-19,0.1026789757
+Penetration Poisson scoring (all-zip),pctHHsWithKids,-1.928262919,,,0.2226531,4.701485101e-18,0.1454005517
+Penetration Poisson scoring (all-zip),AvgHHSize,0.4997459658,,,0.06538902801,2.12782953e-14,1.648302492
+Penetration Poisson scoring (all-zip),pctWorkAtHome,-6.408292014,,,0.39933208,5.948830922e-58,0.001647836582
+Penetration Poisson scoring (all-zip),MedianAge,0.05852971305,,,0.002355712295,2.866055814e-136,1.060276489
+First-year stop logistic (odds ratio),Market: Metropolis,0.7257439233,0.7185653478,0.7329942139,,,
+First-year stop logistic (odds ratio),Market: Smallville,0.232440297,0.2284604097,0.2364895158,,,
+First-year stop logistic (odds ratio),Channel: Dealer,0.4682092508,0.4624280303,0.4740627473,,,
+First-year stop logistic (odds ratio),Channel: Mail,0.9124322739,0.8995412439,0.925508041,,,
+First-year stop logistic (odds ratio),Channel: Store,0.3360587819,0.3307144307,0.3414894978,,,
+First-year stop logistic (odds ratio),RatePlan: Middle,0.8197294162,0.8074146712,0.8322319865,,,
+First-year stop logistic (odds ratio),RatePlan: Top,0.5086256511,0.4918883416,0.5259324751,,,
+First-year stop logistic (odds ratio),Fee (per +$10),1.197698115,1.192559984,1.202858384,,,
+BOOK $20 price models,Linear: units per $1,-5.678888288,-12.49447093,1.136694358,,0.1024514069,
+BOOK $20 price models,Log-log elasticity,-0.8323806615,-1.623350572,-0.04141075103,,0.03915286214,
+BOOK $20 price models,"Log-log + trend, month, discount",-0.7899681787,-1.831094409,0.251158052,,0.1369756282,
