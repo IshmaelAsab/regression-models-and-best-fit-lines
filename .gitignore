@@ -243,3 +243,14 @@ _Data/raw/*.tsv
 # local safety copies taken before each phase
 _backup/
 _staging/validate.json
+
+# AI assistant prompts and instructions (kept local, not published)
+_Prompt.md
+*[Pp]rompt*.md
+prompts/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
